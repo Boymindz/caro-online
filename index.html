@@ -1446,58 +1446,54 @@
       el.btnSubmitJoin.textContent = "Đang vào phòng...";
       try {
         const roomRef = ref(db, `rooms/${pin}`);
+        const snap = await get(roomRef);
         const now = getServerNow();
-        let rejectReason = null;
-        let shouldDeleteExpired = false;
 
-        const result = await runTransaction(roomRef, (current) => {
-          if (current === null) {
-            rejectReason = "NOT_FOUND";
-            return;
-          }
-          if (typeof current.expiresAt === "number" && current.expiresAt < now) {
-            rejectReason = "EXPIRED";
-            shouldDeleteExpired = true;
-            return;
-          }
-          if (current.players?.X === state.uid) {
-            rejectReason = "SAME_PLAYER";
-            return;
-          }
-          if (current.status !== "waiting" || current.players?.O) {
-            rejectReason = "FULL";
-            return;
-          }
-          if (current.presence?.X === false) {
-            rejectReason = "HOST_OFFLINE";
-            return;
-          }
-          return {
-            ...current,
-            status: "playing",
-            updatedAt: now,
-            expiresAt: now + ROOM_TTL_MS,
-            players: { ...current.players, O: state.uid },
-            presence: { ...current.presence, O: true }
-          };
-        });
-
-        if (result.committed) {
-          rememberPin(pin);
-          enterRoom(pin, "O");
+        if (!snap.exists()) {
+          const lockedFor = await recordFailedPinAttempt();
+          if (lockedFor > 0) return;
+          showError(el.joinError, `Không tìm thấy phòng có mã PIN ${pin}.`);
           return;
         }
-        if (shouldDeleteExpired) remove(roomRef).catch(() => {});
-        if (rejectReason === "SAME_PLAYER") {
+
+        const current = snap.val();
+        if (typeof current.expiresAt === "number" && current.expiresAt < now) {
+          remove(roomRef).catch(() => {});
+          const lockedFor = await recordFailedPinAttempt();
+          if (lockedFor > 0) return;
+          showError(el.joinError, "Phòng này đã hết hạn và vừa được dọn dẹp.");
+          return;
+        }
+
+        if (current.players?.X === state.uid) {
           showError(el.joinError, "Bạn chính là chủ phòng này. Hãy dùng điện thoại khác để làm đối thủ.");
           return;
         }
-        const lockedFor = await recordFailedPinAttempt();
-        if (lockedFor > 0) return;
-        if (rejectReason === "NOT_FOUND") showError(el.joinError, `Không tìm thấy phòng có mã PIN ${pin}.`);
-        else if (rejectReason === "EXPIRED") showError(el.joinError, "Phòng này đã hết hạn và vừa được dọn dẹp.");
-        else if (rejectReason === "HOST_OFFLINE") showError(el.joinError, "Chủ phòng đã mất kết nối. Vui lòng tạo phòng mới.");
-        else showError(el.joinError, "Phòng đã đủ 2 người hoặc đang diễn ra.");
+
+        if (current.status !== "waiting" || current.players?.O) {
+          const lockedFor = await recordFailedPinAttempt();
+          if (lockedFor > 0) return;
+          showError(el.joinError, "Phòng đã đủ 2 người hoặc đang diễn ra.");
+          return;
+        }
+
+        if (current.presence?.X === false) {
+          const lockedFor = await recordFailedPinAttempt();
+          if (lockedFor > 0) return;
+          showError(el.joinError, "Chủ phòng đã mất kết nối. Vui lòng tạo phòng mới.");
+          return;
+        }
+
+        await update(roomRef, {
+          status: "playing",
+          updatedAt: now,
+          expiresAt: now + ROOM_TTL_MS,
+          "players/O": state.uid,
+          "presence/O": true
+        });
+
+        rememberPin(pin);
+        enterRoom(pin, "O");
       } catch (error) {
         const lockedFor = await recordFailedPinAttempt();
         if (lockedFor > 0) return;
