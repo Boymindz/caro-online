@@ -780,10 +780,26 @@
       z-index: 2;
     }
 
+    .cell.opponent-selected-x {
+      background: rgba(56, 189, 248, 0.14);
+      outline: 1.5px dashed var(--color-x);
+      outline-offset: -1.5px;
+      z-index: 2;
+    }
+
+    .cell.opponent-selected-o {
+      background: rgba(251, 113, 133, 0.14);
+      outline: 1.5px dashed var(--color-o);
+      outline-offset: -1.5px;
+      z-index: 2;
+    }
+
     .cell.mark-x::before,
     .cell.mark-x::after,
     .cell.selected-x::before,
-    .cell.selected-x::after {
+    .cell.selected-x::after,
+    .cell.opponent-selected-x::before,
+    .cell.opponent-selected-x::after {
       content: "";
       position: absolute;
       top: 50%;
@@ -797,23 +813,28 @@
     }
 
     .cell.mark-x::before,
-    .cell.selected-x::before {
+    .cell.selected-x::before,
+    .cell.opponent-selected-x::before {
       transform: translate(-50%, -50%) rotate(45deg);
     }
 
     .cell.mark-x::after,
-    .cell.selected-x::after {
+    .cell.selected-x::after,
+    .cell.opponent-selected-x::after {
       transform: translate(-50%, -50%) rotate(-45deg);
     }
 
     .cell.selected-x::before,
-    .cell.selected-x::after {
+    .cell.selected-x::after,
+    .cell.opponent-selected-x::before,
+    .cell.opponent-selected-x::after {
       opacity: 0.48;
       animation: pulseGhost 1s ease-in-out infinite;
     }
 
     .cell.mark-o::before,
-    .cell.selected-o::before {
+    .cell.selected-o::before,
+    .cell.opponent-selected-o::before {
       content: "";
       position: absolute;
       top: 50%;
@@ -826,7 +847,8 @@
       box-shadow: 0 0 5px var(--color-o-glow);
     }
 
-    .cell.selected-o::before {
+    .cell.selected-o::before,
+    .cell.opponent-selected-o::before {
       opacity: 0.52;
       animation: pulseGhost 1s ease-in-out infinite;
     }
@@ -1584,7 +1606,7 @@
     const INITIAL_ZOOM = 2.4;
     const ROOM_TTL_MS = 2 * 60 * 60 * 1000;
     const FINISHED_ROOM_TTL_MS = 10 * 60 * 1000;
-    const DISCONNECT_GRACE_SECONDS = 15;
+    const DISCONNECT_GRACE_SECONDS = 60;
     const MAX_PIN_ATTEMPTS = 5;
     const PIN_WINDOW_MS = 60 * 1000;
     const PIN_BLOCK_MS = 30 * 1000;
@@ -1661,6 +1683,7 @@
       roomUnsubscribe: null,
       connectedUnsubscribe: null,
       disconnectTimerId: null,
+      disconnectDeadline: 0,
       disconnectRemaining: 0,
       rateLimitTimerId: null,
       toastTimerId: null
@@ -2435,8 +2458,30 @@
       );
     }
 
+    function syncSelectedCell(cellIndex) {
+      if (!state.pin || !state.myRole || !state.isOnline) return;
+      const selectedRef = ref(db, `rooms/${state.pin}/selected/${state.myRole}`);
+      if (cellIndex === null || cellIndex === undefined) {
+        remove(selectedRef).catch(() => {});
+      } else {
+        set(selectedRef, cellIndex).catch(() => {});
+      }
+    }
+
+    function getOpponentSelectedIndex(room) {
+      if (!room || room.status !== "playing" || !state.myRole) return null;
+      const opponentRole = state.myRole === "X" ? "O" : "X";
+      if (room.turn !== opponentRole) return null;
+      const raw = room.selected?.[opponentRole];
+      if (!Number.isInteger(raw) || raw < 0 || raw >= TOTAL_CELLS) return null;
+      const boardData = room.board || {};
+      if (boardData[String(raw)]) return null;
+      return raw;
+    }
+
     function setupPresence(pin, role) {
       const myPresenceRef = ref(db, `rooms/${pin}/presence/${role}`);
+      const mySelectedRef = ref(db, `rooms/${pin}/selected/${role}`);
       state.connectedUnsubscribe = onValue(ref(db, ".info/connected"), async (snap) => {
         const connected = Boolean(snap.val());
         state.isOnline = connected;
@@ -2447,6 +2492,12 @@
         try {
           await onDisconnect(myPresenceRef).set(false);
           await set(myPresenceRef, true);
+        } catch {}
+        try {
+          await onDisconnect(mySelectedRef).remove();
+          if (state.selectedCellIndex === null) {
+            await remove(mySelectedRef);
+          }
         } catch {}
         if (state.room && state.room.status === "playing") updateTurnBanner(state.room);
       });
@@ -2494,11 +2545,15 @@
       showScreen("home");
     }
 
-    function clearSelectedCell() {
-      if (state.selectedCellIndex !== null) {
+    function clearSelectedCell(shouldSync = false) {
+      const hadSelection = state.selectedCellIndex !== null;
+      if (hadSelection) {
         const prevCell = boardCells[state.selectedCellIndex];
         if (prevCell) prevCell.classList.remove("selected-x", "selected-o");
         state.selectedCellIndex = null;
+      }
+      if (shouldSync && hadSelection) {
+        syncSelectedCell(null);
       }
     }
 
@@ -2508,7 +2563,7 @@
 
       if (room.status === "waiting") {
         clearDisconnectTimer();
-        clearSelectedCell();
+        clearSelectedCell(true);
         el.modalResult.classList.add("hidden");
         el.waitingPin.textContent = room.pin;
         showScreen("waiting");
@@ -2538,7 +2593,9 @@
         room.turn !== state.myRole ||
         (state.selectedCellIndex !== null && boardData[String(state.selectedCellIndex)])
       ) {
-        state.selectedCellIndex = null;
+        if (state.selectedCellIndex !== null) {
+          clearSelectedCell(true);
+        }
       }
 
       renderBoard(room);
@@ -2566,17 +2623,22 @@
     function renderBoard(room) {
       const boardData = room.board || {};
       const lastMoveKey = room.lastMoveKey !== undefined ? String(room.lastMoveKey) : null;
+      const opponentRole = state.myRole === "X" ? "O" : "X";
+      const oppSelectedIndex = getOpponentSelectedIndex(room);
       for (let i = 0; i < TOTAL_CELLS; i++) {
         const key = String(i);
         const mark = boardData[key];
         const cell = boardCells[i];
         const isSelected = state.selectedCellIndex === i && !mark;
+        const isOppSelected = oppSelectedIndex === i && !mark && !isSelected;
         cell.classList.toggle("occupied", mark === "X" || mark === "O");
         cell.classList.toggle("mark-x", mark === "X");
         cell.classList.toggle("mark-o", mark === "O");
         cell.classList.toggle("last-move", lastMoveKey === key);
         cell.classList.toggle("selected-x", isSelected && state.myRole === "X");
         cell.classList.toggle("selected-o", isSelected && state.myRole === "O");
+        cell.classList.toggle("opponent-selected-x", isOppSelected && opponentRole === "X");
+        cell.classList.toggle("opponent-selected-o", isOppSelected && opponentRole === "O");
       }
     }
 
@@ -2584,7 +2646,7 @@
       el.turnBanner.className = "turn-banner";
       if (!state.isOnline) {
         el.turnBanner.classList.add("turn-warning");
-        el.turnBanner.textContent = "Mất kết nối mạng...";
+        el.turnBanner.textContent = "Mất kết nối mạng • Đang kết nối lại (tối đa 60s)...";
         return;
       }
       if (room.status === "finished") {
@@ -2607,7 +2669,12 @@
           el.turnBanner.textContent = `Lượt của bạn (${state.myRole})`;
         }
       } else {
-        el.turnBanner.textContent = `Lượt đối thủ (${room.turn})...`;
+        const oppSelected = getOpponentSelectedIndex(room);
+        if (oppSelected !== null) {
+          el.turnBanner.textContent = `Đối thủ (${room.turn}) đang chọn ô...`;
+        } else {
+          el.turnBanner.textContent = `Lượt đối thủ (${room.turn})...`;
+        }
       }
     }
 
@@ -2621,15 +2688,17 @@
         return;
       }
       if (state.disconnectTimerId) return;
+      state.disconnectDeadline = Date.now() + DISCONNECT_GRACE_SECONDS * 1000;
       state.disconnectRemaining = DISCONNECT_GRACE_SECONDS;
       updateTurnBanner(room);
       state.disconnectTimerId = setInterval(async () => {
-        state.disconnectRemaining -= 1;
         if (!state.room || state.room.status !== "playing") {
           clearDisconnectTimer();
           return;
         }
-        if (state.disconnectRemaining > 0) {
+        const remaining = Math.max(0, Math.ceil((state.disconnectDeadline - Date.now()) / 1000));
+        state.disconnectRemaining = remaining;
+        if (remaining > 0) {
           updateTurnBanner(state.room);
           return;
         }
@@ -2643,7 +2712,8 @@
           updatedAt: now,
           expiresAt: now + FINISHED_ROOM_TTL_MS
         }).catch(() => {});
-      }, 1000);
+        syncSelectedCell(null);
+      }, 500);
     }
 
     function clearDisconnectTimer() {
@@ -2651,6 +2721,7 @@
         clearInterval(state.disconnectTimerId);
         state.disconnectTimerId = null;
       }
+      state.disconnectDeadline = 0;
       state.disconnectRemaining = 0;
     }
 
@@ -2684,21 +2755,23 @@
       const key = String(index);
       const boardData = room.board || {};
       if (boardData[key]) {
-        clearSelectedCell();
+        clearSelectedCell(true);
         updateTurnBanner(room);
         return;
       }
 
       if (state.selectedCellIndex !== index) {
-        clearSelectedCell();
+        clearSelectedCell(false);
         state.selectedCellIndex = index;
         boardCells[index].classList.add(state.myRole === "X" ? "selected-x" : "selected-o");
+        syncSelectedCell(index);
         updateTurnBanner(room);
         return;
       }
 
       state.isProcessingMove = true;
-      clearSelectedCell();
+      clearSelectedCell(false);
+      syncSelectedCell(null);
       try {
         const now = getServerNow();
         const nextMoveCount = (room.moveCount || 0) + 1;
@@ -2838,14 +2911,17 @@
       }
       const roomRef = ref(db, `rooms/${pin}`);
       const myPresenceRef = ref(db, `rooms/${pin}/presence/${role}`);
+      const mySelectedRef = ref(db, `rooms/${pin}/selected/${role}`);
       const opponentRole = role === "X" ? "O" : "X";
       const now = getServerNow();
       detachRoomListeners();
       try { await onDisconnect(myPresenceRef).cancel(); } catch {}
+      try { await onDisconnect(mySelectedRef).cancel(); } catch {}
       try {
         if (!room || room.status === "waiting") {
           await remove(roomRef);
         } else if (room.status === "playing") {
+          await remove(mySelectedRef).catch(() => {});
           await update(roomRef, {
             status: "finished",
             winner: opponentRole,
@@ -2855,6 +2931,7 @@
             expiresAt: now + FINISHED_ROOM_TTL_MS
           });
         } else if (room.status === "finished") {
+          await remove(mySelectedRef).catch(() => {});
           await runTransaction(roomRef, (current) => {
             if (!current) return null;
             if (current.presence?.[opponentRole] === false) return null;
