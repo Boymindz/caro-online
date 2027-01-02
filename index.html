@@ -113,6 +113,15 @@
       overflow-y: auto;
     }
 
+    .screen.screen-scroll {
+      align-items: flex-start;
+      padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+    }
+
+    .screen.screen-scroll .card {
+      margin: auto 0;
+    }
+
     .screen.active {
       opacity: 1;
       visibility: visible;
@@ -130,11 +139,11 @@
 
     .card {
       width: 100%;
-      max-width: 396px;
+      max-width: 404px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
-      padding: 28px 24px;
+      padding: 26px 22px;
       box-shadow: var(--shadow-card);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
@@ -146,9 +155,9 @@
 
     /* Brand Hero */
     .brand-icon {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 14px;
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 12px;
       border-radius: 18px;
       background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
       border: 1px solid var(--border-strong);
@@ -163,7 +172,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 900;
       border-right: 1px solid rgba(148, 163, 184, 0.12);
       border-bottom: 1px solid rgba(148, 163, 184, 0.12);
@@ -187,12 +196,12 @@
       border: 1px solid rgba(56, 189, 248, 0.25);
       padding: 4px 11px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .game-title {
-      margin: 0 0 16px;
-      font-size: 32px;
+      margin: 0 0 12px;
+      font-size: 30px;
       font-weight: 900;
       letter-spacing: 0.04em;
       line-height: 1.1;
@@ -204,7 +213,7 @@
 
     .screen-title {
       margin: 0 0 16px;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 800;
       letter-spacing: -0.01em;
     }
@@ -217,7 +226,7 @@
       border-radius: 999px;
       font-size: 12.5px;
       font-weight: 600;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
       background: rgba(148, 163, 184, 0.08);
       border: 1px solid rgba(148, 163, 184, 0.2);
       color: var(--text-muted);
@@ -251,6 +260,280 @@
     .status-pill.status-error .dot {
       background: var(--danger);
       box-shadow: 0 0 8px var(--danger);
+    }
+
+    /* Auth Tabs & Inputs */
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: var(--radius-md);
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .auth-tab {
+      appearance: none;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 12px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .auth-tab.active {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      letter-spacing: 0.02em;
+    }
+
+    .field-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-strong);
+      background: rgba(7, 11, 20, 0.85);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .text-input:focus {
+      border-color: var(--color-x);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+    }
+
+    .text-input::placeholder {
+      color: rgba(148, 163, 184, 0.42);
+      font-weight: 500;
+    }
+
+    .inline-edit-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .inline-edit-row .text-input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+
+    .inline-edit-row .btn {
+      flex-shrink: 0;
+      padding: 10px 15px;
+      font-size: 13.5px;
+    }
+
+    /* Home Account Banner */
+    .home-account-banner {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 13px;
+      margin-bottom: 16px;
+      border-radius: var(--radius-lg);
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.14s ease;
+    }
+
+    .home-account-banner:hover {
+      border-color: rgba(56, 189, 248, 0.5);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .home-account-banner:active {
+      transform: scale(0.985);
+    }
+
+    .avatar-circle {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(251, 113, 133, 0.22));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 900;
+      color: #fff;
+      text-transform: uppercase;
+    }
+
+    .avatar-circle-lg {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      font-size: 22px;
+      margin: 0 auto 10px;
+    }
+
+    .home-account-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .home-account-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .home-account-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .home-account-chevron {
+      color: var(--text-muted);
+      flex-shrink: 0;
+      display: inline-flex;
+    }
+
+    /* Account Screen & Stats Grid */
+    .account-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .account-header-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .profile-hero {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .profile-display-name {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 900;
+      word-break: break-word;
+    }
+
+    .profile-username {
+      margin: 3px 0 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      padding: 12px 11px;
+      border-radius: var(--radius-md);
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .stat-value.stat-win { color: #6ee7b7; }
+    .stat-value.stat-x { color: var(--color-x); }
+    .stat-value.stat-o { color: var(--color-o); }
+
+    .stat-sub {
+      margin-top: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .account-section {
+      padding-top: 14px;
+      margin-top: 14px;
+      border-top: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .account-section-title {
+      margin: 0 0 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
     }
 
     .meta-chips {
@@ -464,6 +747,7 @@
       color: #fecdd3;
       font-size: 13px;
       line-height: 1.4;
+      text-align: left;
     }
 
     /* Waiting Room */
@@ -536,6 +820,9 @@
     }
 
     .player-card {
+      appearance: none;
+      font-family: inherit;
+      color: inherit;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -545,8 +832,19 @@
       border: 1px solid var(--border);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease, transform 0.14s ease;
       min-width: 0;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .player-card:hover {
+      border-color: var(--border-strong);
+      background: rgba(30, 41, 59, 0.88);
+    }
+
+    .player-card:active {
+      transform: scale(0.97);
     }
 
     .player-card-right {
@@ -601,6 +899,8 @@
       overflow: hidden;
       text-overflow: ellipsis;
       line-height: 1.25;
+      text-decoration: underline dotted rgba(148, 163, 184, 0.45);
+      text-underline-offset: 2px;
     }
 
     .player-conn {
@@ -1190,17 +1490,17 @@
 
     .modal-card {
       width: 100%;
-      max-width: 350px;
+      max-width: 356px;
       background: rgba(15, 23, 42, 0.96);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-xl);
-      padding: 26px 22px;
+      padding: 24px 20px;
       text-align: center;
       box-shadow: var(--shadow-card);
     }
 
     .modal-card-sm {
-      max-width: 320px;
+      max-width: 326px;
     }
 
     .modal-title {
@@ -1214,6 +1514,31 @@
       font-size: 13.5px;
       color: var(--text-muted);
       line-height: 1.45;
+    }
+
+    .player-stats-role {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .player-stats-role.role-x {
+      background: var(--color-x-soft);
+      color: var(--color-x);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .player-stats-role.role-o {
+      background: var(--color-o-soft);
+      color: var(--color-o);
+      border: 1px solid rgba(251, 113, 133, 0.35);
     }
 
     .result-badge {
@@ -1320,8 +1645,89 @@
 </head>
 <body>
   <div id="app" class="app">
+    <!-- MÀN HÌNH 0: ĐĂNG NHẬP / ĐĂNG KÝ -->
+    <section id="screen-auth" class="screen screen-scroll active" aria-label="Đăng nhập hoặc đăng ký">
+      <div class="card card-center">
+        <div class="brand-icon" aria-hidden="true">
+          <span class="bi-x">X</span>
+          <span class="bi-o">O</span>
+          <span class="bi-o">O</span>
+          <span class="bi-x">X</span>
+        </div>
+        <div class="brand-badge">1vs1 • 30×30</div>
+        <h1 class="game-title">CARO ONLINE</h1>
+
+        <div id="auth-conn-status" class="status-pill status-loading">
+          <span class="dot"></span>
+          <span id="auth-conn-text">Đang kết nối...</span>
+        </div>
+
+        <div class="auth-tabs" role="tablist">
+          <button id="tab-login" type="button" class="auth-tab active" role="tab" aria-selected="true">Đăng nhập</button>
+          <button id="tab-register" type="button" class="auth-tab" role="tab" aria-selected="false">Đăng ký</button>
+        </div>
+
+        <!-- Form Đăng nhập -->
+        <form id="login-form" class="form-stack" autocomplete="off">
+          <div class="field-group">
+            <label for="login-username" class="field-label">Tên đăng nhập</label>
+            <input
+              id="login-username"
+              class="text-input"
+              type="text"
+              maxlength="20"
+              placeholder="vd: tuan_caro"
+              autocomplete="username"
+              spellcheck="false"
+              required
+            />
+            <span class="field-hint">Không cần mật khẩu. Chỉ nhập tên đăng nhập đã tạo.</span>
+          </div>
+
+          <p id="login-error" class="error-text hidden"></p>
+
+          <button id="btn-submit-login" type="submit" class="btn btn-primary btn-lg" disabled>Đăng nhập</button>
+        </form>
+
+        <!-- Form Đăng ký -->
+        <form id="register-form" class="form-stack hidden" autocomplete="off">
+          <div class="field-group">
+            <label for="reg-username" class="field-label">Tên đăng nhập</label>
+            <input
+              id="reg-username"
+              class="text-input"
+              type="text"
+              maxlength="20"
+              placeholder="vd: tuan_caro"
+              autocomplete="off"
+              spellcheck="false"
+              required
+            />
+            <span class="field-hint">3–20 ký tự: chữ cái không dấu (a–z), số (0–9) hoặc dấu gạch dưới (_).</span>
+          </div>
+
+          <div class="field-group">
+            <label for="reg-displayname" class="field-label">Tên hiển thị trong trận</label>
+            <input
+              id="reg-displayname"
+              class="text-input"
+              type="text"
+              maxlength="24"
+              placeholder="vd: Tuấn Pro"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <p id="register-error" class="error-text hidden"></p>
+
+          <button id="btn-submit-register" type="submit" class="btn btn-primary btn-lg" disabled>Tạo tài khoản</button>
+        </form>
+      </div>
+    </section>
+
     <!-- MÀN HÌNH 1: TRANG CHỦ -->
-    <section id="screen-home" class="screen active" aria-label="Trang chủ">
+    <section id="screen-home" class="screen screen-scroll" aria-label="Trang chủ">
       <div class="card card-center">
         <div class="brand-icon" aria-hidden="true">
           <span class="bi-x">X</span>
@@ -1337,6 +1743,17 @@
           <span id="auth-status-text">Đang kết nối...</span>
         </div>
 
+        <button id="btn-home-profile" type="button" class="home-account-banner" title="Xem và chỉnh sửa tài khoản">
+          <div id="home-avatar" class="avatar-circle">?</div>
+          <div class="home-account-info">
+            <div id="home-display-name" class="home-account-name">Người chơi</div>
+            <div id="home-account-sub" class="home-account-sub">@username • 0 trận • 0% thắng</div>
+          </div>
+          <span class="home-account-chevron" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </span>
+        </button>
+
         <div class="action-group">
           <button id="btn-go-create" class="btn btn-primary btn-lg" disabled>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -1346,6 +1763,99 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
             <span>Vào bằng mã PIN</span>
           </button>
+          <button id="btn-go-account" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Tài khoản</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÀN HÌNH 1.5: TÀI KHOẢN -->
+    <section id="screen-account" class="screen screen-scroll" aria-label="Tài khoản">
+      <div class="card">
+        <div class="account-header">
+          <button id="btn-back-from-account" type="button" class="btn btn-ghost btn-sm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            <span>Trang chủ</span>
+          </button>
+          <h2 class="account-header-title">Tài khoản</h2>
+          <span style="width: 72px;"></span>
+        </div>
+
+        <div class="profile-hero">
+          <div id="acc-avatar" class="avatar-circle avatar-circle-lg">?</div>
+          <h3 id="acc-display-name" class="profile-display-name">Người chơi</h3>
+          <p id="acc-username" class="profile-username">@username</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Tỉ lệ thắng</div>
+            <div id="acc-win-rate" class="stat-value stat-win">0%</div>
+            <div id="acc-wld" class="stat-sub">0T • 0B • 0H</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Tổng số trận</div>
+            <div id="acc-total-games" class="stat-value">0</div>
+            <div class="stat-sub">Đã hoàn thành</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Tổng quân X</div>
+            <div id="acc-total-x" class="stat-value stat-x">0</div>
+            <div class="stat-sub">Nước đã đánh</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Tổng quân O</div>
+            <div id="acc-total-o" class="stat-value stat-o">0</div>
+            <div class="stat-sub">Nước đã đánh</div>
+          </div>
+        </div>
+
+        <div class="account-section">
+          <h4 class="account-section-title">Chỉnh sửa thông tin</h4>
+          <div class="form-stack">
+            <form id="form-edit-displayname" class="field-group" autocomplete="off">
+              <label for="input-edit-displayname" class="field-label">Tên hiển thị trong trận</label>
+              <div class="inline-edit-row">
+                <input
+                  id="input-edit-displayname"
+                  class="text-input"
+                  type="text"
+                  maxlength="24"
+                  placeholder="Nhập tên hiển thị mới"
+                  required
+                />
+                <button id="btn-save-displayname" type="submit" class="btn btn-primary">Lưu</button>
+              </div>
+            </form>
+
+            <form id="form-edit-username" class="field-group" autocomplete="off">
+              <label for="input-edit-username" class="field-label">Đổi tên đăng nhập</label>
+              <div class="inline-edit-row">
+                <input
+                  id="input-edit-username"
+                  class="text-input"
+                  type="text"
+                  maxlength="20"
+                  placeholder="Tên đăng nhập mới"
+                  spellcheck="false"
+                  required
+                />
+                <button id="btn-save-username" type="submit" class="btn btn-secondary">Đổi</button>
+              </div>
+              <span class="field-hint">3–20 ký tự: a–z, 0–9, dấu gạch dưới (_).</span>
+            </form>
+
+            <p id="account-error" class="error-text hidden"></p>
+          </div>
+        </div>
+
+        <div class="account-section">
+          <div class="action-row">
+            <button id="btn-logout" type="button" class="btn btn-secondary btn-sm">Đăng xuất</button>
+            <button id="btn-open-delete-account" type="button" class="btn btn-danger-outline btn-sm">Xóa tài khoản</button>
+          </div>
         </div>
       </div>
     </section>
@@ -1413,7 +1923,8 @@
         </div>
 
         <div class="meta-chips">
-          <span class="meta-chip">Chủ phòng • Quân <strong class="text-x">X</strong></span>
+          <span class="meta-chip">Chủ phòng: <strong id="waiting-host-name">Bạn</strong></span>
+          <span class="meta-chip">Quân <strong class="text-x">X</strong></span>
         </div>
 
         <div class="action-group">
@@ -1429,26 +1940,26 @@
     <!-- MÀN HÌNH 5: BÀN CỜ -->
     <section id="screen-game" class="screen screen-game" aria-label="Bàn cờ Caro">
       <header class="game-header">
-        <div id="player-card-x" class="player-card">
+        <button id="player-card-x" type="button" class="player-card" title="Bấm để xem thống kê người chơi X">
           <div class="player-mark mark-badge-x">X</div>
           <div class="player-meta">
             <div id="label-player-x" class="player-name">Người chơi X</div>
             <div id="status-player-x" class="player-conn online">Online</div>
           </div>
-        </div>
+        </button>
 
         <div class="room-center-info">
           <div class="room-pin-chip">PIN <span id="game-pin">0000</span></div>
           <div id="move-counter" class="move-counter">0/900</div>
         </div>
 
-        <div id="player-card-o" class="player-card player-card-right">
+        <button id="player-card-o" type="button" class="player-card player-card-right" title="Bấm để xem thống kê người chơi O">
           <div class="player-meta">
             <div id="label-player-o" class="player-name">Người chơi O</div>
             <div id="status-player-o" class="player-conn online">Online</div>
           </div>
           <div class="player-mark mark-badge-o">O</div>
-        </div>
+        </button>
       </header>
 
       <div id="turn-banner" class="turn-banner">Đang tải...</div>
@@ -1529,6 +2040,41 @@
       </div>
     </div>
 
+    <!-- MODAL THỐNG KÊ NGƯỜI CHƠI TRONG TRẬN -->
+    <div id="modal-player-stats" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="ps-display-name">
+      <div class="modal-card">
+        <div id="ps-role-badge" class="player-stats-role role-x">Quân X</div>
+        <div id="ps-avatar" class="avatar-circle avatar-circle-lg">?</div>
+        <h3 id="ps-display-name" class="profile-display-name">Người chơi</h3>
+        <p id="ps-username" class="profile-username" style="margin-bottom: 14px;">@username</p>
+
+        <div class="stats-grid" style="margin-bottom: 16px;">
+          <div class="stat-box">
+            <div class="stat-label">Tỉ lệ thắng</div>
+            <div id="ps-win-rate" class="stat-value stat-win">0%</div>
+            <div id="ps-wld" class="stat-sub">0T • 0B • 0H</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Tổng số trận</div>
+            <div id="ps-total-games" class="stat-value">0</div>
+            <div class="stat-sub">Đã hoàn thành</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Tổng quân X</div>
+            <div id="ps-total-x" class="stat-value stat-x">0</div>
+            <div class="stat-sub">Nước đã đánh</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Tổng quân O</div>
+            <div id="ps-total-o" class="stat-value stat-o">0</div>
+            <div class="stat-sub">Nước đã đánh</div>
+          </div>
+        </div>
+
+        <button id="btn-close-player-stats" type="button" class="btn btn-secondary" style="width: 100%;">Đóng</button>
+      </div>
+    </div>
+
     <!-- MÀN HÌNH 6: THÔNG BÁO KẾT QUẢ -->
     <div id="modal-result" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
       <div class="modal-card">
@@ -1558,6 +2104,18 @@
         <div class="action-row">
           <button id="btn-cancel-leave" class="btn btn-secondary">Ở lại</button>
           <button id="btn-confirm-leave" class="btn btn-danger">Rời phòng</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- XÁC NHẬN XÓA TÀI KHOẢN -->
+    <div id="modal-confirm-delete" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="modal-card modal-card-sm">
+        <h3 class="modal-title">Xóa tài khoản?</h3>
+        <p id="delete-account-desc" class="modal-desc">Toàn bộ dữ liệu và thống kê trận đấu sẽ bị xóa vĩnh viễn.</p>
+        <div class="action-row">
+          <button id="btn-cancel-delete" class="btn btn-secondary">Hủy</button>
+          <button id="btn-confirm-delete" class="btn btn-danger">Xóa vĩnh viễn</button>
         </div>
       </div>
     </div>
@@ -1613,6 +2171,8 @@
     const CHAT_COOLDOWN_MS = 500;
     const RECENT_PINS_KEY = "caro_recent_pins_v1";
     const ACTIVE_SESSION_KEY = "caro_active_session_v1";
+    const SAVED_ACCOUNT_KEY = "caro_account_v1";
+    const USERNAME_REGEX = /^[a-z0-9_]{3,20}$/;
 
     const isFirebaseConfigured = Boolean(
       firebaseConfig.apiKey &&
@@ -1665,6 +2225,10 @@
 
     const state = {
       uid: null,
+      firebaseReady: false,
+      account: null,
+      accountUnsubscribe: null,
+      suppressMissingAccount: false,
       pin: null,
       myRole: null,
       room: null,
@@ -1680,6 +2244,7 @@
       lastRenderedMsgSignature: "",
       unreadCount: 0,
       lastChatSentAt: 0,
+      recordedMatchKeys: new Set(),
       roomUnsubscribe: null,
       connectedUnsubscribe: null,
       disconnectTimerId: null,
@@ -1696,7 +2261,9 @@
     };
 
     const screens = {
+      auth: document.getElementById("screen-auth"),
       home: document.getElementById("screen-home"),
+      account: document.getElementById("screen-account"),
       create: document.getElementById("screen-create"),
       join: document.getElementById("screen-join"),
       waiting: document.getElementById("screen-waiting"),
@@ -1704,10 +2271,53 @@
     };
 
     const el = {
+      // Auth
+      authConnStatus: document.getElementById("auth-conn-status"),
+      authConnText: document.getElementById("auth-conn-text"),
+      tabLogin: document.getElementById("tab-login"),
+      tabRegister: document.getElementById("tab-register"),
+      loginForm: document.getElementById("login-form"),
+      loginUsername: document.getElementById("login-username"),
+      loginError: document.getElementById("login-error"),
+      btnSubmitLogin: document.getElementById("btn-submit-login"),
+      registerForm: document.getElementById("register-form"),
+      regUsername: document.getElementById("reg-username"),
+      regDisplayName: document.getElementById("reg-displayname"),
+      registerError: document.getElementById("register-error"),
+      btnSubmitRegister: document.getElementById("btn-submit-register"),
+
+      // Home
       authStatus: document.getElementById("auth-status"),
       authStatusText: document.getElementById("auth-status-text"),
+      btnHomeProfile: document.getElementById("btn-home-profile"),
+      homeAvatar: document.getElementById("home-avatar"),
+      homeDisplayName: document.getElementById("home-display-name"),
+      homeAccountSub: document.getElementById("home-account-sub"),
       btnGoCreate: document.getElementById("btn-go-create"),
       btnGoJoin: document.getElementById("btn-go-join"),
+      btnGoAccount: document.getElementById("btn-go-account"),
+
+      // Account screen
+      btnBackFromAccount: document.getElementById("btn-back-from-account"),
+      accAvatar: document.getElementById("acc-avatar"),
+      accDisplayName: document.getElementById("acc-display-name"),
+      accUsername: document.getElementById("acc-username"),
+      accWinRate: document.getElementById("acc-win-rate"),
+      accWld: document.getElementById("acc-wld"),
+      accTotalGames: document.getElementById("acc-total-games"),
+      accTotalX: document.getElementById("acc-total-x"),
+      accTotalO: document.getElementById("acc-total-o"),
+      formEditDisplayName: document.getElementById("form-edit-displayname"),
+      inputEditDisplayName: document.getElementById("input-edit-displayname"),
+      btnSaveDisplayName: document.getElementById("btn-save-displayname"),
+      formEditUsername: document.getElementById("form-edit-username"),
+      inputEditUsername: document.getElementById("input-edit-username"),
+      btnSaveUsername: document.getElementById("btn-save-username"),
+      accountError: document.getElementById("account-error"),
+      btnLogout: document.getElementById("btn-logout"),
+      btnOpenDeleteAccount: document.getElementById("btn-open-delete-account"),
+
+      // Create / Join / Waiting
       btnConfirmCreate: document.getElementById("btn-confirm-create"),
       btnBackFromCreate: document.getElementById("btn-back-from-create"),
       createError: document.getElementById("create-error"),
@@ -1717,8 +2327,11 @@
       btnSubmitJoin: document.getElementById("btn-submit-join"),
       btnBackFromJoin: document.getElementById("btn-back-from-join"),
       waitingPin: document.getElementById("waiting-pin"),
+      waitingHostName: document.getElementById("waiting-host-name"),
       btnCopyPin: document.getElementById("btn-copy-pin"),
       btnLeaveWaiting: document.getElementById("btn-leave-waiting"),
+
+      // Game
       gamePin: document.getElementById("game-pin"),
       moveCounter: document.getElementById("move-counter"),
       playerCardX: document.getElementById("player-card-x"),
@@ -1739,6 +2352,8 @@
       chatUnreadBadge: document.getElementById("chat-unread-badge"),
       btnReopenResult: document.getElementById("btn-reopen-result"),
       btnLeaveGame: document.getElementById("btn-leave-game"),
+
+      // Chat
       chatDrawer: document.getElementById("chat-drawer"),
       chatPin: document.getElementById("chat-pin"),
       btnCloseChat: document.getElementById("btn-close-chat"),
@@ -1747,6 +2362,21 @@
       chatForm: document.getElementById("chat-form"),
       chatInput: document.getElementById("chat-input"),
       btnSendChat: document.getElementById("btn-send-chat"),
+
+      // Player stats modal
+      modalPlayerStats: document.getElementById("modal-player-stats"),
+      psRoleBadge: document.getElementById("ps-role-badge"),
+      psAvatar: document.getElementById("ps-avatar"),
+      psDisplayName: document.getElementById("ps-display-name"),
+      psUsername: document.getElementById("ps-username"),
+      psWinRate: document.getElementById("ps-win-rate"),
+      psWld: document.getElementById("ps-wld"),
+      psTotalGames: document.getElementById("ps-total-games"),
+      psTotalX: document.getElementById("ps-total-x"),
+      psTotalO: document.getElementById("ps-total-o"),
+      btnClosePlayerStats: document.getElementById("btn-close-player-stats"),
+
+      // Result & Confirms
       modalResult: document.getElementById("modal-result"),
       resultBadge: document.getElementById("result-badge"),
       resultTitle: document.getElementById("result-title"),
@@ -1760,6 +2390,10 @@
       modalConfirmLeave: document.getElementById("modal-confirm-leave"),
       btnCancelLeave: document.getElementById("btn-cancel-leave"),
       btnConfirmLeave: document.getElementById("btn-confirm-leave"),
+      modalConfirmDelete: document.getElementById("modal-confirm-delete"),
+      deleteAccountDesc: document.getElementById("delete-account-desc"),
+      btnCancelDelete: document.getElementById("btn-cancel-delete"),
+      btnConfirmDelete: document.getElementById("btn-confirm-delete"),
       toast: document.getElementById("toast")
     };
 
@@ -1767,6 +2401,72 @@
 
     function clamp(val, min, max) {
       return Math.min(max, Math.max(min, val));
+    }
+
+    function normalizeUsername(raw) {
+      return String(raw || "").trim().toLowerCase();
+    }
+
+    function sanitizeDisplayName(raw) {
+      return String(raw || "").trim().replace(/\s+/g, " ").slice(0, 24);
+    }
+
+    function getAvatarText(displayName) {
+      const clean = sanitizeDisplayName(displayName);
+      if (!clean) return "?";
+      const parts = clean.split(" ").filter(Boolean);
+      if (parts.length >= 2) {
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      }
+      return clean.slice(0, 2).toUpperCase();
+    }
+
+    function computeWinRateText(wins, games) {
+      const g = Number(games) || 0;
+      const w = Number(wins) || 0;
+      if (g <= 0) return "0%";
+      const pct = (w / g) * 100;
+      return `${pct.toFixed(1).replace(/\.0$/, "")}%`;
+    }
+
+    function normalizeAccountRecord(usernameKey, raw) {
+      const src = raw || {};
+      return {
+        username: typeof src.username === "string" && USERNAME_REGEX.test(src.username) ? src.username : usernameKey,
+        displayName: sanitizeDisplayName(src.displayName || usernameKey) || usernameKey,
+        games: Math.max(0, Number(src.games) || 0),
+        wins: Math.max(0, Number(src.wins) || 0),
+        losses: Math.max(0, Number(src.losses) || 0),
+        draws: Math.max(0, Number(src.draws) || 0),
+        totalX: Math.max(0, Number(src.totalX) || 0),
+        totalO: Math.max(0, Number(src.totalO) || 0),
+        createdAt: typeof src.createdAt === "number" ? src.createdAt : getServerNow(),
+        updatedAt: typeof src.updatedAt === "number" ? src.updatedAt : getServerNow()
+      };
+    }
+
+    function saveLocalAccount(usernameKey) {
+      try {
+        localStorage.setItem(SAVED_ACCOUNT_KEY, JSON.stringify({ username: usernameKey }));
+      } catch {}
+    }
+
+    function loadLocalAccountUsername() {
+      try {
+        const raw = localStorage.getItem(SAVED_ACCOUNT_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        const uname = normalizeUsername(parsed?.username);
+        return USERNAME_REGEX.test(uname) ? uname : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function clearLocalAccount() {
+      try {
+        localStorage.removeItem(SAVED_ACCOUNT_KEY);
+      } catch {}
     }
 
     function initBoardDOM() {
@@ -1788,6 +2488,419 @@
         fragment.appendChild(cell);
       }
       el.board.appendChild(fragment);
+    }
+
+    // ======================================================
+    // QUẢN LÝ TÀI KHOẢN (ĐĂNG NHẬP / ĐĂNG KÝ / CHỈNH SỬA / XÓA)
+    // ======================================================
+    function detachAccountListener() {
+      if (state.accountUnsubscribe) {
+        state.accountUnsubscribe();
+        state.accountUnsubscribe = null;
+      }
+    }
+
+    function renderAccountUI() {
+      const acc = state.account;
+      if (!acc) return;
+      const winRate = computeWinRateText(acc.wins, acc.games);
+      const avatar = getAvatarText(acc.displayName);
+
+      // Home banner
+      el.homeAvatar.textContent = avatar;
+      el.homeDisplayName.textContent = acc.displayName;
+      el.homeAccountSub.textContent = `@${acc.username} • ${acc.games} trận • ${winRate} thắng`;
+
+      // Account screen
+      el.accAvatar.textContent = avatar;
+      el.accDisplayName.textContent = acc.displayName;
+      el.accUsername.textContent = `@${acc.username}`;
+      el.accWinRate.textContent = winRate;
+      el.accWld.textContent = `${acc.wins}T • ${acc.losses}B • ${acc.draws}H`;
+      el.accTotalGames.textContent = String(acc.games);
+      el.accTotalX.textContent = String(acc.totalX);
+      el.accTotalO.textContent = String(acc.totalO);
+
+      if (document.activeElement !== el.inputEditDisplayName) {
+        el.inputEditDisplayName.value = acc.displayName;
+      }
+      if (document.activeElement !== el.inputEditUsername) {
+        el.inputEditUsername.value = acc.username;
+      }
+
+      el.deleteAccountDesc.textContent = `Tài khoản @${acc.username} (${acc.displayName}) cùng toàn bộ thống kê sẽ bị xóa vĩnh viễn.`;
+    }
+
+    function bindAccountSession(usernameKey, initialData) {
+      detachAccountListener();
+      state.suppressMissingAccount = false;
+      state.account = normalizeAccountRecord(usernameKey, initialData);
+      saveLocalAccount(usernameKey);
+      renderAccountUI();
+
+      state.accountUnsubscribe = onValue(ref(db, `accounts/${usernameKey}`), (snap) => {
+        if (!snap.exists()) {
+          if (state.suppressMissingAccount) return;
+          detachAccountListener();
+          clearLocalAccount();
+          clearActiveSession();
+          state.account = null;
+          detachRoomListeners();
+          showToast("Tài khoản đã bị xóa");
+          showAuthScreen("login");
+          return;
+        }
+        state.account = normalizeAccountRecord(usernameKey, snap.val());
+        renderAccountUI();
+      });
+    }
+
+    function showAuthScreen(mode = "login") {
+      setAuthTab(mode);
+      clearError(el.loginError);
+      clearError(el.registerError);
+      showScreen("auth");
+    }
+
+    function setAuthTab(mode) {
+      const isLogin = mode === "login";
+      el.tabLogin.classList.toggle("active", isLogin);
+      el.tabRegister.classList.toggle("active", !isLogin);
+      el.tabLogin.setAttribute("aria-selected", String(isLogin));
+      el.tabRegister.setAttribute("aria-selected", String(!isLogin));
+      el.loginForm.classList.toggle("hidden", !isLogin);
+      el.registerForm.classList.toggle("hidden", isLogin);
+      clearError(el.loginError);
+      clearError(el.registerError);
+    }
+
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      clearError(el.loginError);
+      if (!state.firebaseReady) {
+        showError(el.loginError, "Chưa kết nối được máy chủ.");
+        return;
+      }
+      const usernameKey = normalizeUsername(el.loginUsername.value);
+      if (!USERNAME_REGEX.test(usernameKey)) {
+        showError(el.loginError, "Tên đăng nhập phải dài 3–20 ký tự (a–z, 0–9, _).");
+        return;
+      }
+      el.btnSubmitLogin.disabled = true;
+      el.btnSubmitLogin.textContent = "Đang đăng nhập...";
+      try {
+        const snap = await get(ref(db, `accounts/${usernameKey}`));
+        if (!snap.exists()) {
+          showError(el.loginError, `Không tìm thấy tài khoản "${usernameKey}". Hãy kiểm tra lại hoặc chuyển sang tab Đăng ký.`);
+          return;
+        }
+        bindAccountSession(usernameKey, snap.val());
+        el.loginUsername.value = "";
+        showScreen("home");
+        showToast(`Chào mừng ${state.account.displayName}!`);
+        await tryRestoreActiveSession();
+      } catch {
+        showError(el.loginError, "Lỗi kết nối máy chủ. Vui lòng thử lại.");
+      } finally {
+        el.btnSubmitLogin.disabled = !state.firebaseReady;
+        el.btnSubmitLogin.textContent = "Đăng nhập";
+      }
+    }
+
+    async function handleRegisterSubmit(e) {
+      e.preventDefault();
+      clearError(el.registerError);
+      if (!state.firebaseReady) {
+        showError(el.registerError, "Chưa kết nối được máy chủ.");
+        return;
+      }
+      const usernameKey = normalizeUsername(el.regUsername.value);
+      const displayName = sanitizeDisplayName(el.regDisplayName.value);
+
+      if (!USERNAME_REGEX.test(usernameKey)) {
+        showError(el.registerError, "Tên đăng nhập phải dài 3–20 ký tự, chỉ gồm chữ không dấu (a–z), số (0–9) và dấu _.");
+        return;
+      }
+      if (!displayName) {
+        showError(el.registerError, "Vui lòng nhập tên hiển thị trong trận.");
+        return;
+      }
+
+      el.btnSubmitRegister.disabled = true;
+      el.btnSubmitRegister.textContent = "Đang tạo...";
+      try {
+        const now = getServerNow();
+        const newAccount = {
+          username: usernameKey,
+          displayName,
+          games: 0,
+          wins: 0,
+          losses: 0,
+          draws: 0,
+          totalX: 0,
+          totalO: 0,
+          createdAt: now,
+          updatedAt: now
+        };
+        const result = await runTransaction(ref(db, `accounts/${usernameKey}`), (current) => {
+          if (current !== null) return;
+          return newAccount;
+        });
+        if (!result.committed) {
+          showError(el.registerError, `Tên đăng nhập "${usernameKey}" đã có người dùng. Vui lòng chọn tên khác.`);
+          return;
+        }
+        bindAccountSession(usernameKey, newAccount);
+        el.regUsername.value = "";
+        el.regDisplayName.value = "";
+        showScreen("home");
+        showToast("Đăng ký thành công!");
+      } catch {
+        showError(el.registerError, "Không thể tạo tài khoản. Kiểm tra lại kết nối hoặc Firebase Rules.");
+      } finally {
+        el.btnSubmitRegister.disabled = !state.firebaseReady;
+        el.btnSubmitRegister.textContent = "Tạo tài khoản";
+      }
+    }
+
+    async function handleSaveDisplayName(e) {
+      e.preventDefault();
+      clearError(el.accountError);
+      if (!state.account) return;
+      const nextName = sanitizeDisplayName(el.inputEditDisplayName.value);
+      if (!nextName) {
+        showError(el.accountError, "Tên hiển thị không được để trống.");
+        return;
+      }
+      if (nextName === state.account.displayName) {
+        showToast("Tên hiển thị không thay đổi");
+        return;
+      }
+      el.btnSaveDisplayName.disabled = true;
+      el.btnSaveDisplayName.textContent = "Đang lưu...";
+      try {
+        const key = state.account.username;
+        const now = getServerNow();
+        const updated = { ...state.account, displayName: nextName, updatedAt: now };
+        await set(ref(db, `accounts/${key}`), updated);
+        showToast("Đã cập nhật tên hiển thị");
+      } catch {
+        showError(el.accountError, "Không thể lưu tên hiển thị.");
+      } finally {
+        el.btnSaveDisplayName.disabled = false;
+        el.btnSaveDisplayName.textContent = "Lưu";
+      }
+    }
+
+    async function handleSaveUsername(e) {
+      e.preventDefault();
+      clearError(el.accountError);
+      if (!state.account) return;
+      const oldKey = state.account.username;
+      const newKey = normalizeUsername(el.inputEditUsername.value);
+      if (!USERNAME_REGEX.test(newKey)) {
+        showError(el.accountError, "Tên đăng nhập mới phải dài 3–20 ký tự (a–z, 0–9, _).");
+        return;
+      }
+      if (newKey === oldKey) {
+        showToast("Tên đăng nhập không thay đổi");
+        return;
+      }
+
+      el.btnSaveUsername.disabled = true;
+      el.btnSaveUsername.textContent = "Đang đổi...";
+      try {
+        const oldSnap = await get(ref(db, `accounts/${oldKey}`));
+        if (!oldSnap.exists()) {
+          showError(el.accountError, "Không tìm thấy tài khoản hiện tại.");
+          return;
+        }
+        const now = getServerNow();
+        const migrated = {
+          ...normalizeAccountRecord(oldKey, oldSnap.val()),
+          username: newKey,
+          updatedAt: now
+        };
+        const tx = await runTransaction(ref(db, `accounts/${newKey}`), (current) => {
+          if (current !== null) return;
+          return migrated;
+        });
+        if (!tx.committed) {
+          showError(el.accountError, `Tên đăng nhập "${newKey}" đã tồn tại.`);
+          return;
+        }
+
+        state.suppressMissingAccount = true;
+        detachAccountListener();
+        await remove(ref(db, `accounts/${oldKey}`)).catch(() => {});
+        bindAccountSession(newKey, migrated);
+        showToast(`Đã đổi tên đăng nhập thành @${newKey}`);
+      } catch {
+        showError(el.accountError, "Không thể đổi tên đăng nhập lúc này.");
+      } finally {
+        el.btnSaveUsername.disabled = false;
+        el.btnSaveUsername.textContent = "Đổi";
+      }
+    }
+
+    function handleLogout() {
+      detachAccountListener();
+      clearLocalAccount();
+      clearActiveSession();
+      state.account = null;
+      el.inputEditDisplayName.value = "";
+      el.inputEditUsername.value = "";
+      showToast("Đã đăng xuất");
+      showAuthScreen("login");
+    }
+
+    async function handleConfirmDeleteAccount() {
+      if (!state.account) return;
+      const usernameKey = state.account.username;
+      el.btnConfirmDelete.disabled = true;
+      el.btnConfirmDelete.textContent = "Đang xóa...";
+      try {
+        state.suppressMissingAccount = true;
+        detachAccountListener();
+        await remove(ref(db, `accounts/${usernameKey}`));
+        clearLocalAccount();
+        clearActiveSession();
+        state.account = null;
+        el.modalConfirmDelete.classList.add("hidden");
+        showToast("Đã xóa tài khoản vĩnh viễn");
+        showAuthScreen("register");
+      } catch {
+        state.suppressMissingAccount = false;
+        showToast("Lỗi khi xóa tài khoản");
+      } finally {
+        el.btnConfirmDelete.disabled = false;
+        el.btnConfirmDelete.textContent = "Xóa vĩnh viễn";
+      }
+    }
+
+    // ======================================================
+    // CẬP NHẬT THỐNG KÊ TÀI KHOẢN (QUÂN X/O & KẾT QUẢ TRẬN)
+    // ======================================================
+    async function incrementMyPieceCount(role) {
+      if (!state.account || (role !== "X" && role !== "O")) return;
+      const usernameKey = state.account.username;
+      try {
+        await runTransaction(ref(db, `accounts/${usernameKey}`), (current) => {
+          if (!current) return current;
+          const base = normalizeAccountRecord(usernameKey, current);
+          if (role === "X") base.totalX += 1;
+          else base.totalO += 1;
+          base.updatedAt = getServerNow();
+          return base;
+        });
+      } catch {}
+    }
+
+    async function updateAccountMatchOutcome(usernameKey, outcome) {
+      if (!usernameKey || !USERNAME_REGEX.test(usernameKey)) return;
+      try {
+        await runTransaction(ref(db, `accounts/${usernameKey}`), (current) => {
+          if (!current) return current;
+          const base = normalizeAccountRecord(usernameKey, current);
+          base.games += 1;
+          if (outcome === "win") base.wins += 1;
+          else if (outcome === "loss") base.losses += 1;
+          else if (outcome === "draw") base.draws += 1;
+          base.updatedAt = getServerNow();
+          return base;
+        });
+      } catch {}
+    }
+
+    async function maybeRecordMatchStats(room, targetRole) {
+      if (!room || room.status !== "finished" || !room.pin) return;
+      if (targetRole !== "X" && targetRole !== "O") return;
+      const round = Number(room.round) || 1;
+      const matchKey = `${room.pin}:${round}:${targetRole}`;
+      if (state.recordedMatchKeys.has(matchKey)) return;
+      if (room.statsRecorded?.[targetRole] === true) {
+        state.recordedMatchKeys.add(matchKey);
+        return;
+      }
+
+      const usernameKey = normalizeUsername(room.playerProfiles?.[targetRole]?.username);
+      if (!USERNAME_REGEX.test(usernameKey)) {
+        state.recordedMatchKeys.add(matchKey);
+        return;
+      }
+
+      state.recordedMatchKeys.add(matchKey);
+      try {
+        const tx = await runTransaction(ref(db, `rooms/${room.pin}/statsRecorded/${targetRole}`), (curr) => {
+          if (curr === true) return;
+          return true;
+        });
+        if (!tx.committed) return;
+
+        let outcome = "loss";
+        if (room.winner === "DRAW") outcome = "draw";
+        else if (room.winner === targetRole) outcome = "win";
+
+        await updateAccountMatchOutcome(usernameKey, outcome);
+      } catch {
+        state.recordedMatchKeys.delete(matchKey);
+      }
+    }
+
+    async function openPlayerStatsModal(role) {
+      const room = state.room;
+      if (!room || (role !== "X" && role !== "O")) return;
+      const profile = room.playerProfiles?.[role] || {};
+      const fallbackName = profile.displayName || (role === "X" ? "Người chơi X" : "Người chơi O");
+      const usernameKey = normalizeUsername(profile.username);
+
+      el.psRoleBadge.className = `player-stats-role ${role === "X" ? "role-x" : "role-o"}`;
+      el.psRoleBadge.textContent = `Quân ${role}${state.myRole === role ? " • Bạn" : ""}`;
+      el.psAvatar.textContent = getAvatarText(fallbackName);
+      el.psDisplayName.textContent = fallbackName;
+      el.psUsername.textContent = usernameKey ? `@${usernameKey}` : "Khách";
+      el.psWinRate.textContent = "...";
+      el.psWld.textContent = "Đang tải...";
+      el.psTotalGames.textContent = "...";
+      el.psTotalX.textContent = "...";
+      el.psTotalO.textContent = "...";
+      el.modalPlayerStats.classList.remove("hidden");
+
+      if (!USERNAME_REGEX.test(usernameKey)) {
+        el.psWinRate.textContent = "0%";
+        el.psWld.textContent = "0T • 0B • 0H";
+        el.psTotalGames.textContent = "0";
+        el.psTotalX.textContent = "0";
+        el.psTotalO.textContent = "0";
+        return;
+      }
+
+      try {
+        const snap = await get(ref(db, `accounts/${usernameKey}`));
+        if (!snap.exists()) {
+          el.psWinRate.textContent = "0%";
+          el.psWld.textContent = "Tài khoản không tồn tại";
+          el.psTotalGames.textContent = "0";
+          el.psTotalX.textContent = "0";
+          el.psTotalO.textContent = "0";
+          return;
+        }
+        const acc = normalizeAccountRecord(usernameKey, snap.val());
+        el.psAvatar.textContent = getAvatarText(acc.displayName);
+        el.psDisplayName.textContent = acc.displayName;
+        el.psUsername.textContent = `@${acc.username}`;
+        el.psWinRate.textContent = computeWinRateText(acc.wins, acc.games);
+        el.psWld.textContent = `${acc.wins}T • ${acc.losses}B • ${acc.draws}H`;
+        el.psTotalGames.textContent = String(acc.games);
+        el.psTotalX.textContent = String(acc.totalX);
+        el.psTotalO.textContent = String(acc.totalO);
+      } catch {
+        el.psWinRate.textContent = "—";
+        el.psWld.textContent = "Không tải được dữ liệu";
+        el.psTotalGames.textContent = "—";
+        el.psTotalX.textContent = "—";
+        el.psTotalO.textContent = "—";
+      }
     }
 
     // ======================================================
@@ -2013,13 +3126,22 @@
       element.classList.add("hidden");
     }
 
-    function setAuthUI(status, text) {
-      el.authStatus.classList.remove("status-loading", "status-ready", "status-error");
-      el.authStatus.classList.add(`status-${status}`);
-      el.authStatusText.textContent = text;
+    function setConnectionUI(status, text) {
+      const pills = [
+        [el.authStatus, el.authStatusText],
+        [el.authConnStatus, el.authConnText]
+      ];
+      pills.forEach(([pill, label]) => {
+        pill.classList.remove("status-loading", "status-ready", "status-error");
+        pill.classList.add(`status-${status}`);
+        label.textContent = text;
+      });
       const ready = status === "ready";
+      state.firebaseReady = ready;
       el.btnGoCreate.disabled = !ready;
       el.btnGoJoin.disabled = !ready;
+      el.btnSubmitLogin.disabled = !ready;
+      el.btnSubmitRegister.disabled = !ready;
     }
 
     function rememberPin(pin) {
@@ -2066,6 +3188,7 @@
     }
 
     async function tryRestoreActiveSession() {
+      if (!state.account) return;
       try {
         const raw = sessionStorage.getItem(ACTIVE_SESSION_KEY);
         if (!raw) return;
@@ -2163,6 +3286,10 @@
 
     async function handleCreateRoom() {
       clearError(el.createError);
+      if (!state.account) {
+        showAuthScreen("login");
+        return;
+      }
       el.btnConfirmCreate.disabled = true;
       el.btnConfirmCreate.textContent = "Đang tạo...";
       try {
@@ -2186,6 +3313,14 @@
                 expiresAt: now + ROOM_TTL_MS,
                 players: { X: state.uid },
                 presence: { X: true },
+                playerProfiles: {
+                  X: {
+                    username: state.account.username,
+                    displayName: state.account.displayName
+                  }
+                },
+                round: 1,
+                statsRecorded: { X: false, O: false },
                 turn: "X",
                 startingTurn: "X",
                 moveCount: 0,
@@ -2218,6 +3353,10 @@
     async function handleJoinRoom(event) {
       event.preventDefault();
       clearError(el.joinError);
+      if (!state.account) {
+        showAuthScreen("login");
+        return;
+      }
       const pin = el.inputPin.value.trim();
       if (!/^[0-9]{4}$/.test(pin)) {
         showError(el.joinError, "Nhập đủ 4 chữ số.");
@@ -2275,7 +3414,11 @@
           updatedAt: now,
           expiresAt: now + ROOM_TTL_MS,
           "players/O": state.uid,
-          "presence/O": true
+          "presence/O": true,
+          "playerProfiles/O": {
+            username: state.account.username,
+            displayName: state.account.displayName
+          }
         });
 
         rememberPin(pin);
@@ -2339,6 +3482,12 @@
       return `${hh}:${mm}`;
     }
 
+    function getPlayerDisplayName(room, role) {
+      const name = room?.playerProfiles?.[role]?.displayName;
+      if (name) return name;
+      return role === "X" ? "Người chơi X" : "Người chơi O";
+    }
+
     function renderMessages(room) {
       const rawMessages = room.messages || {};
       const entries = Object.entries(rawMessages)
@@ -2356,7 +3505,8 @@
               state.unreadCount += 1;
               updateUnreadBadges();
               const preview = msg.text.length > 42 ? `${msg.text.slice(0, 42)}…` : msg.text;
-              showToast(`${msg.sender}: ${preview}`);
+              const fromName = msg.senderName || getPlayerDisplayName(room, msg.sender);
+              showToast(`${fromName}: ${preview}`);
             }
           }
         }
@@ -2383,7 +3533,8 @@
 
         const meta = document.createElement("div");
         meta.className = "chat-meta";
-        const senderLabel = isMine ? `Bạn (${msg.sender})` : `Đối thủ (${msg.sender})`;
+        const displayName = msg.senderName || getPlayerDisplayName(room, msg.sender);
+        const senderLabel = isMine ? `Bạn (${msg.sender})` : `${displayName} (${msg.sender})`;
         const timeStr = formatMsgTime(msg.createdAt);
         meta.textContent = timeStr ? `${senderLabel} • ${timeStr}` : senderLabel;
 
@@ -2415,6 +3566,7 @@
       try {
         await push(ref(db, `rooms/${state.pin}/messages`), {
           sender: state.myRole,
+          senderName: state.account?.displayName || (state.myRole === "X" ? "Người chơi X" : "Người chơi O"),
           uid: state.uid,
           text,
           createdAt: getServerNow()
@@ -2519,6 +3671,7 @@
       clearDisconnectTimer();
       el.modalConfirmLeave.classList.add("hidden");
       el.modalResult.classList.add("hidden");
+      el.modalPlayerStats.classList.add("hidden");
       closeChatDrawer();
       showToast("Phòng đã đóng");
       resetToHome();
@@ -2538,11 +3691,17 @@
       state.needsInitialView = true;
       el.modalResult.classList.add("hidden");
       el.modalConfirmLeave.classList.add("hidden");
+      el.modalPlayerStats.classList.add("hidden");
       el.btnReopenResult.classList.add("hidden");
       el.inputPin.value = "";
       clearError(el.joinError);
       clearError(el.createError);
-      showScreen("home");
+      if (state.account) {
+        renderAccountUI();
+        showScreen("home");
+      } else {
+        showAuthScreen("login");
+      }
     }
 
     function clearSelectedCell(shouldSync = false) {
@@ -2565,7 +3724,9 @@
         clearDisconnectTimer();
         clearSelectedCell(true);
         el.modalResult.classList.add("hidden");
+        el.modalPlayerStats.classList.add("hidden");
         el.waitingPin.textContent = room.pin;
+        el.waitingHostName.textContent = getPlayerDisplayName(room, "X");
         showScreen("waiting");
         return;
       }
@@ -2574,14 +3735,17 @@
       el.gamePin.textContent = room.pin;
       el.chatPin.textContent = room.pin;
       el.moveCounter.textContent = `${room.moveCount || 0}/${TOTAL_CELLS}`;
-      el.labelPlayerX.textContent = state.myRole === "X" ? "Bạn" : "Đối thủ";
-      el.labelPlayerO.textContent = state.myRole === "O" ? "Bạn" : "Đối thủ";
+
+      const nameX = getPlayerDisplayName(room, "X");
+      const nameO = getPlayerDisplayName(room, "O");
+      el.labelPlayerX.textContent = nameX;
+      el.labelPlayerO.textContent = nameO;
 
       const xOnline = room.presence?.X !== false;
       const oOnline = room.presence?.O !== false;
-      el.statusPlayerX.textContent = xOnline ? "Online" : "Offline";
+      el.statusPlayerX.textContent = `${xOnline ? "Online" : "Offline"}${state.myRole === "X" ? " • Bạn" : ""}`;
       el.statusPlayerX.className = `player-conn ${xOnline ? "online" : "offline"}`;
-      el.statusPlayerO.textContent = oOnline ? "Online" : "Offline";
+      el.statusPlayerO.textContent = `${oOnline ? "Online" : "Offline"}${state.myRole === "O" ? " • Bạn" : ""}`;
       el.statusPlayerO.className = `player-conn ${oOnline ? "online" : "offline"}`;
 
       el.playerCardX.classList.toggle("active-x", room.status === "playing" && room.turn === "X");
@@ -2617,6 +3781,11 @@
         el.modalConfirmLeave.classList.add("hidden");
         updateTurnBanner(room);
         renderResultModal(room);
+        maybeRecordMatchStats(room, state.myRole);
+        if (room.winReason === "disconnect" && room.winner === state.myRole) {
+          const opponentRole = state.myRole === "X" ? "O" : "X";
+          maybeRecordMatchStats(room, opponentRole);
+        }
       }
     }
 
@@ -2656,9 +3825,10 @@
         return;
       }
       const opponentRole = state.myRole === "X" ? "O" : "X";
+      const oppName = getPlayerDisplayName(room, opponentRole);
       if (room.presence?.[opponentRole] === false && state.disconnectRemaining > 0) {
         el.turnBanner.classList.add("turn-warning");
-        el.turnBanner.textContent = `Đối thủ mất kết nối • Xử thắng sau ${state.disconnectRemaining}s`;
+        el.turnBanner.textContent = `${oppName} mất kết nối • Xử thắng sau ${state.disconnectRemaining}s`;
         return;
       }
       if (room.turn === state.myRole) {
@@ -2671,19 +3841,20 @@
       } else {
         const oppSelected = getOpponentSelectedIndex(room);
         if (oppSelected !== null) {
-          el.turnBanner.textContent = `Đối thủ (${room.turn}) đang chọn ô...`;
+          el.turnBanner.textContent = `${oppName} (${room.turn}) đang chọn ô...`;
         } else {
-          el.turnBanner.textContent = `Lượt đối thủ (${room.turn})...`;
+          el.turnBanner.textContent = `Lượt của ${oppName} (${room.turn})...`;
         }
       }
     }
 
     function handleOpponentConnection(room) {
       const opponentRole = state.myRole === "X" ? "O" : "X";
+      const oppName = getPlayerDisplayName(room, opponentRole);
       if (room.presence?.[opponentRole] !== false) {
         if (state.disconnectTimerId) {
           clearDisconnectTimer();
-          showToast("Đối thủ đã kết nối lại");
+          showToast(`${oppName} đã kết nối lại`);
         }
         return;
       }
@@ -2798,6 +3969,7 @@
           updates.winReason = "draw";
         }
         await update(ref(db, `rooms/${state.pin}`), updates);
+        incrementMyPieceCount(state.myRole);
       } catch {
         showToast("Nước đi không hợp lệ");
       } finally {
@@ -2807,6 +3979,7 @@
 
     function renderResultModal(room) {
       const opponentRole = state.myRole === "X" ? "O" : "X";
+      const oppName = getPlayerDisplayName(room, opponentRole);
       const isWin = room.winner === state.myRole;
       const isDraw = room.winner === "DRAW";
 
@@ -2821,8 +3994,8 @@
         el.resultBadge.textContent = "CHIẾN THẮNG";
         el.resultTitle.textContent = "Bạn thắng!";
         el.resultReason.textContent =
-          room.winReason === "leave" ? "Đối thủ đã rời phòng" :
-          room.winReason === "disconnect" ? "Đối thủ mất kết nối" :
+          room.winReason === "leave" ? `${oppName} đã rời phòng` :
+          room.winReason === "disconnect" ? `${oppName} mất kết nối` :
           "5 quân liên tiếp";
       } else {
         el.resultBadge.classList.add("lose");
@@ -2831,7 +4004,7 @@
         el.resultReason.textContent =
           room.winReason === "leave" ? "Bạn đã rời phòng" :
           room.winReason === "disconnect" ? "Bạn mất kết nối" :
-          "Đối thủ đủ 5 quân liên tiếp";
+          `${oppName} đủ 5 quân liên tiếp`;
       }
 
       const opponentOnline = room.presence?.[opponentRole] !== false;
@@ -2840,15 +4013,15 @@
       const agreeCount = (myAgree ? 1 : 0) + (opponentAgree ? 1 : 0);
 
       if (!opponentOnline) {
-        el.rematchStatus.textContent = "Đối thủ đã rời phòng";
+        el.rematchStatus.textContent = `${oppName} đã rời phòng`;
         el.btnRematch.disabled = true;
         el.btnRematch.textContent = "Không thể chơi lại";
       } else if (myAgree) {
-        el.rematchStatus.textContent = `Chơi lại: ${agreeCount}/2 • Đang chờ đối thủ`;
+        el.rematchStatus.textContent = `Chơi lại: ${agreeCount}/2 • Đang chờ ${oppName}`;
         el.btnRematch.disabled = true;
         el.btnRematch.textContent = "Đã đồng ý";
       } else if (opponentAgree) {
-        el.rematchStatus.textContent = "Đối thủ muốn chơi lại (1/2)";
+        el.rematchStatus.textContent = `${oppName} muốn chơi lại (1/2)`;
         el.btnRematch.disabled = false;
         el.btnRematch.textContent = "Đồng ý chơi lại";
       } else {
@@ -2885,6 +4058,9 @@
               expiresAt: now + ROOM_TTL_MS,
               players: current.players,
               presence: current.presence,
+              playerProfiles: current.playerProfiles || {},
+              round: (Number(current.round) || 1) + 1,
+              statsRecorded: { X: false, O: false },
               turn: nextStarter,
               startingTurn: nextStarter,
               moveCount: 0,
@@ -2921,15 +4097,25 @@
         if (!room || room.status === "waiting") {
           await remove(roomRef);
         } else if (room.status === "playing") {
+          const round = Number(room.round) || 1;
+          const matchKey = `${pin}:${round}:${role}`;
+          const alreadyRecorded = state.recordedMatchKeys.has(matchKey) || room.statsRecorded?.[role] === true;
+          state.recordedMatchKeys.add(matchKey);
+
           await remove(mySelectedRef).catch(() => {});
           await update(roomRef, {
             status: "finished",
             winner: opponentRole,
             winReason: "leave",
             [`presence/${role}`]: false,
+            [`statsRecorded/${role}`]: true,
             updatedAt: now,
             expiresAt: now + FINISHED_ROOM_TTL_MS
           });
+
+          if (!alreadyRecorded && state.account) {
+            await updateAccountMatchOutcome(state.account.username, "loss");
+          }
         } else if (room.status === "finished") {
           await remove(mySelectedRef).catch(() => {});
           await runTransaction(roomRef, (current) => {
@@ -2970,6 +4156,45 @@
     }
 
     function bindEvents() {
+      // Auth screen
+      el.tabLogin.addEventListener("click", () => setAuthTab("login"));
+      el.tabRegister.addEventListener("click", () => setAuthTab("register"));
+      el.loginForm.addEventListener("submit", handleLoginSubmit);
+      el.registerForm.addEventListener("submit", handleRegisterSubmit);
+      el.loginUsername.addEventListener("input", () => clearError(el.loginError));
+      el.regUsername.addEventListener("input", () => clearError(el.registerError));
+      el.regDisplayName.addEventListener("input", () => clearError(el.registerError));
+
+      // Home & Account
+      const openAccountScreen = () => {
+        if (!state.account) {
+          showAuthScreen("login");
+          return;
+        }
+        clearError(el.accountError);
+        el.inputEditDisplayName.value = state.account.displayName;
+        el.inputEditUsername.value = state.account.username;
+        renderAccountUI();
+        showScreen("account");
+      };
+      el.btnHomeProfile.addEventListener("click", openAccountScreen);
+      el.btnGoAccount.addEventListener("click", openAccountScreen);
+      el.btnBackFromAccount.addEventListener("click", () => {
+        clearError(el.accountError);
+        showScreen("home");
+      });
+      el.formEditDisplayName.addEventListener("submit", handleSaveDisplayName);
+      el.formEditUsername.addEventListener("submit", handleSaveUsername);
+      el.btnLogout.addEventListener("click", handleLogout);
+      el.btnOpenDeleteAccount.addEventListener("click", () => {
+        if (!state.account) return;
+        renderAccountUI();
+        el.modalConfirmDelete.classList.remove("hidden");
+      });
+      el.btnCancelDelete.addEventListener("click", () => el.modalConfirmDelete.classList.add("hidden"));
+      el.btnConfirmDelete.addEventListener("click", handleConfirmDeleteAccount);
+
+      // Room navigation
       el.btnGoCreate.addEventListener("click", () => {
         clearError(el.createError);
         showScreen("create");
@@ -2990,6 +4215,14 @@
       el.btnBackFromJoin.addEventListener("click", () => showScreen("home"));
       el.btnCopyPin.addEventListener("click", handleCopyPin);
       el.btnLeaveWaiting.addEventListener("click", leaveCurrentRoom);
+
+      // Player stats modal in game
+      el.playerCardX.addEventListener("click", () => openPlayerStatsModal("X"));
+      el.playerCardO.addEventListener("click", () => openPlayerStatsModal("O"));
+      el.btnClosePlayerStats.addEventListener("click", () => el.modalPlayerStats.classList.add("hidden"));
+      el.modalPlayerStats.addEventListener("click", (e) => {
+        if (e.target === el.modalPlayerStats) el.modalPlayerStats.classList.add("hidden");
+      });
 
       // Thanh thu phóng
       el.zoomSlider.addEventListener("input", () => {
@@ -3045,17 +4278,31 @@
       setupBoardGestures();
       bindEvents();
       if (!isFirebaseConfigured) {
-        setAuthUI("error", "Thiếu Firebase Config");
+        setConnectionUI("error", "Thiếu Firebase Config");
         return;
       }
       try {
         const user = await ensureAnonymousAuth();
         state.uid = user.uid;
-        setAuthUI("ready", "Sẵn sàng");
+        setConnectionUI("ready", "Sẵn sàng");
         cleanupExpiredRecentRooms();
-        await tryRestoreActiveSession();
+
+        const savedUsername = loadLocalAccountUsername();
+        if (savedUsername) {
+          try {
+            const snap = await get(ref(db, `accounts/${savedUsername}`));
+            if (snap.exists()) {
+              bindAccountSession(savedUsername, snap.val());
+              showScreen("home");
+              await tryRestoreActiveSession();
+              return;
+            }
+          } catch {}
+          clearLocalAccount();
+        }
+        showAuthScreen("login");
       } catch {
-        setAuthUI("error", "Lỗi xác thực Firebase");
+        setConnectionUI("error", "Lỗi xác thực Firebase");
       }
     }
 
