@@ -6,28 +6,39 @@
     name="viewport"
     content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
   />
+  <meta name="theme-color" content="#070b14" />
   <title>Caro Online 1vs1</title>
   <style>
     :root {
-      --bg: #0a0f1c;
-      --bg-card: #151f36;
-      --bg-board: #101829;
-      --border: #253352;
-      --border-strong: #344770;
-      --text: #f1f5f9;
+      --bg: #070b14;
+      --bg-surface: rgba(15, 23, 42, 0.78);
+      --bg-surface-solid: #111a2e;
+      --bg-elevated: rgba(30, 41, 59, 0.65);
+      --bg-board: #0b1220;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.26);
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
       --primary: #3b82f6;
+      --primary-glow: rgba(59, 130, 246, 0.36);
       --accent: #10b981;
-      --danger: #ef4444;
+      --danger: #f43f5e;
       --warning: #f59e0b;
       --color-x: #38bdf8;
+      --color-x-soft: rgba(56, 189, 248, 0.15);
+      --color-x-glow: rgba(56, 189, 248, 0.45);
       --color-o: #fb7185;
-      --last-move-bg: rgba(250, 204, 21, 0.18);
-      --last-move-ring: rgba(250, 204, 21, 0.65);
-      --radius-lg: 20px;
+      --color-o-soft: rgba(251, 113, 133, 0.15);
+      --color-o-glow: rgba(251, 113, 133, 0.45);
+      --last-move-bg: rgba(250, 204, 21, 0.16);
+      --last-move-ring: rgba(250, 204, 21, 0.75);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
       --radius-md: 14px;
       --radius-sm: 10px;
-      --shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+      --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.3);
     }
 
     * {
@@ -42,16 +53,45 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: radial-gradient(circle at top, #131f3b 0%, var(--bg) 62%);
+      background-color: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
       touch-action: manipulation;
       user-select: none;
       -webkit-user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient dual-tone background */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      filter: blur(110px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.24;
+    }
+
+    body::before {
+      top: -180px;
+      left: -140px;
+      background: radial-gradient(circle, #0ea5e9 0%, transparent 70%);
+    }
+
+    body::after {
+      bottom: -200px;
+      right: -140px;
+      background: radial-gradient(circle, #f43f5e 0%, transparent 70%);
     }
 
     .app {
       position: relative;
+      z-index: 1;
       width: 100%;
       height: 100dvh;
       overflow: hidden;
@@ -66,8 +106,10 @@
       padding: 16px;
       opacity: 0;
       visibility: hidden;
-      transform: translateY(12px) scale(0.99);
-      transition: opacity 0.24s ease, transform 0.24s ease, visibility 0.24s ease;
+      transform: translateY(14px) scale(0.985);
+      transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.24s ease;
       overflow-y: auto;
     }
 
@@ -81,117 +123,160 @@
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: max(8px, env(safe-area-inset-top)) 8px max(10px, env(safe-area-inset-bottom));
+      padding: max(8px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom));
       overflow: hidden;
-      gap: 6px;
+      gap: 7px;
     }
 
     .card {
       width: 100%;
-      max-width: 420px;
-      background: rgba(21, 31, 54, 0.94);
+      max-width: 396px;
+      background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 26px 22px;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(12px);
+      border-radius: var(--radius-xl);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
     }
 
     .card-center {
       text-align: center;
     }
 
+    /* Brand Hero */
+    .brand-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      overflow: hidden;
+    }
+
+    .brand-icon span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 900;
+      border-right: 1px solid rgba(148, 163, 184, 0.12);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .brand-icon span:nth-child(2n) { border-right: none; }
+    .brand-icon span:nth-child(n + 3) { border-bottom: none; }
+    .brand-icon .bi-x { color: var(--color-x); text-shadow: 0 0 12px var(--color-x-glow); }
+    .brand-icon .bi-o { color: var(--color-o); text-shadow: 0 0 12px var(--color-o-glow); }
+
     .brand-badge {
-      display: inline-block;
-      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       color: var(--color-x);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 5px 12px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 4px 11px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .game-title {
-      margin: 0;
+      margin: 0 0 16px;
       font-size: 32px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      background: linear-gradient(135deg, #f8fafc 15%, var(--color-x) 65%, var(--color-o) 100%);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #ffffff 10%, var(--color-x) 58%, var(--color-o) 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
-    .game-subtitle {
-      margin: 8px 0 18px;
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-
     .screen-title {
-      margin: 0 0 8px;
-      font-size: 24px;
-      font-weight: 700;
-    }
-
-    .screen-desc {
-      margin: 0 0 20px;
-      font-size: 14px;
-      line-height: 1.5;
-      color: var(--text-muted);
-    }
-
-    .screen-desc code {
-      color: var(--color-x);
-      background: rgba(56, 189, 248, 0.12);
-      padding: 2px 6px;
-      border-radius: 6px;
-      font-weight: 700;
+      margin: 0 0 16px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      margin-bottom: 20px;
-      background: rgba(148, 163, 184, 0.1);
-      border: 1px solid rgba(148, 163, 184, 0.25);
+      margin-bottom: 22px;
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.2);
       color: var(--text-muted);
     }
 
     .status-pill .dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--warning);
+      box-shadow: 0 0 8px var(--warning);
     }
 
     .status-pill.status-ready {
       color: #6ee7b7;
-      background: rgba(16, 185, 129, 0.12);
-      border-color: rgba(16, 185, 129, 0.32);
+      background: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.28);
     }
 
     .status-pill.status-ready .dot {
       background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
     }
 
     .status-pill.status-error {
-      color: #fca5a5;
-      background: rgba(239, 68, 68, 0.12);
-      border-color: rgba(239, 68, 68, 0.35);
+      color: #fda4af;
+      background: rgba(244, 63, 94, 0.12);
+      border-color: rgba(244, 63, 94, 0.3);
     }
 
     .status-pill.status-error .dot {
       background: var(--danger);
+      box-shadow: 0 0 8px var(--danger);
     }
+
+    .meta-chips {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(11, 18, 32, 0.72);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .text-x { color: var(--color-x); }
+    .text-o { color: var(--color-o); }
 
     .action-group {
       display: flex;
@@ -212,7 +297,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
       appearance: none;
       border: 1px solid transparent;
       border-radius: var(--radius-md);
@@ -221,56 +306,75 @@
       font-weight: 700;
       color: var(--text);
       cursor: pointer;
-      transition: transform 0.12s ease, background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease, box-shadow 0.16s ease;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease,
+        opacity 0.18s ease;
+    }
+
+    .btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
     }
 
     .btn:active:not(:disabled) {
-      transform: scale(0.96);
+      transform: scale(0.97);
     }
 
     .btn:disabled {
-      opacity: 0.48;
+      opacity: 0.45;
       cursor: not-allowed;
     }
 
     .btn-lg {
       padding: 14px 20px;
-      font-size: 16px;
+      font-size: 15.5px;
     }
 
     .btn-sm {
-      padding: 8px 14px;
+      padding: 8px 13px;
       font-size: 13px;
       border-radius: var(--radius-sm);
+      gap: 6px;
+    }
+
+    .btn-sm svg {
+      width: 15px;
+      height: 15px;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #3b82f6, #2563eb);
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.32);
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      box-shadow: 0 10px 24px var(--primary-glow), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
     .btn-primary:hover:not(:disabled) {
-      background: linear-gradient(135deg, #60a5fa, #3b82f6);
+      background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+      box-shadow: 0 12px 28px rgba(59, 130, 246, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
 
     .btn-secondary {
-      background: #1e293b;
+      background: rgba(30, 41, 59, 0.72);
       border-color: var(--border-strong);
+      color: var(--text);
     }
 
     .btn-secondary:hover:not(:disabled) {
-      background: #273449;
+      background: rgba(51, 65, 85, 0.72);
+      border-color: rgba(148, 163, 184, 0.4);
     }
 
     .btn-accent {
-      background: rgba(16, 185, 129, 0.16);
-      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.4);
       color: #6ee7b7;
       width: 100%;
     }
 
     .btn-accent:hover:not(:disabled) {
-      background: rgba(16, 185, 129, 0.24);
+      background: rgba(16, 185, 129, 0.22);
     }
 
     .btn-ghost {
@@ -284,17 +388,19 @@
     }
 
     .btn-danger {
-      background: var(--danger);
+      background: linear-gradient(135deg, #f43f5e, #e11d48);
+      box-shadow: 0 8px 20px rgba(244, 63, 94, 0.3);
     }
 
     .btn-danger-outline {
-      background: rgba(239, 68, 68, 0.1);
-      border-color: rgba(239, 68, 68, 0.38);
-      color: #fca5a5;
+      background: rgba(244, 63, 94, 0.1);
+      border-color: rgba(244, 63, 94, 0.32);
+      color: #fda4af;
     }
 
     .btn-danger-outline:hover:not(:disabled) {
-      background: rgba(239, 68, 68, 0.2);
+      background: rgba(244, 63, 94, 0.2);
+      border-color: rgba(244, 63, 94, 0.5);
     }
 
     .badge-count {
@@ -310,65 +416,10 @@
       font-size: 11px;
       font-weight: 800;
       line-height: 1;
+      box-shadow: 0 2px 8px rgba(244, 63, 94, 0.5);
     }
 
-    .rules-box,
-    .info-tile {
-      margin-top: 20px;
-      text-align: left;
-      background: rgba(10, 15, 28, 0.65);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-    }
-
-    .info-tile {
-      margin-top: 0;
-      margin-bottom: 20px;
-    }
-
-    .rules-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 8px;
-    }
-
-    .rules-box ul {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 13px;
-      line-height: 1.6;
-      color: #cbd5e1;
-    }
-
-    .info-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 7px 0;
-      font-size: 14px;
-      border-bottom: 1px solid rgba(37, 51, 82, 0.6);
-    }
-
-    .info-row:last-child {
-      border-bottom: none;
-    }
-
-    .info-row span {
-      color: var(--text-muted);
-    }
-
-    .text-x {
-      color: var(--color-x);
-    }
-
-    .text-o {
-      color: var(--color-o);
-    }
-
+    /* Join Form */
     .join-form {
       display: flex;
       flex-direction: column;
@@ -377,17 +428,18 @@
 
     .pin-input {
       width: 100%;
-      padding: 16px;
-      border-radius: var(--radius-md);
-      border: 2px solid var(--border-strong);
-      background: #0b1222;
+      padding: 16px 14px;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid var(--border-strong);
+      background: rgba(7, 11, 20, 0.85);
       color: var(--text);
-      font-size: 34px;
+      font-size: 36px;
       font-weight: 800;
       letter-spacing: 0.42em;
       text-indent: 0.42em;
       text-align: center;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
       outline: none;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
       user-select: text;
@@ -400,95 +452,86 @@
     }
 
     .pin-input::placeholder {
-      color: rgba(148, 163, 184, 0.28);
+      color: rgba(148, 163, 184, 0.22);
     }
 
     .error-text {
       margin: 0;
       padding: 10px 12px;
       border-radius: var(--radius-sm);
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      color: #fecaca;
+      background: rgba(244, 63, 94, 0.12);
+      border: 1px solid rgba(244, 63, 94, 0.32);
+      color: #fecdd3;
       font-size: 13px;
-      line-height: 1.45;
+      line-height: 1.4;
     }
 
+    /* Waiting Room */
     .waiting-badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       font-size: 12px;
       font-weight: 700;
       color: #fcd34d;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.32);
       padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .spinner {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 2px solid rgba(252, 211, 77, 0.28);
+      border-top-color: #fcd34d;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
     }
 
     .pin-display-box {
-      background: #0b1222;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-md);
-      padding: 16px;
+      background: rgba(7, 11, 20, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
       margin-bottom: 14px;
+      box-shadow: inset 0 0 32px rgba(56, 189, 248, 0.06);
     }
 
     .pin-label {
       display: block;
       font-size: 11px;
-      letter-spacing: 0.14em;
+      font-weight: 700;
+      letter-spacing: 0.16em;
       color: var(--text-muted);
       margin-bottom: 6px;
     }
 
     .pin-code {
-      font-size: 44px;
-      font-weight: 800;
-      letter-spacing: 0.28em;
-      text-indent: 0.28em;
+      font-size: 46px;
+      font-weight: 900;
+      letter-spacing: 0.26em;
+      text-indent: 0.26em;
       color: var(--color-x);
+      text-shadow: 0 0 24px rgba(56, 189, 248, 0.38);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
     }
 
-    .waiting-indicator {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin: 18px 0 10px;
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-
-    .spinner {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      border: 2px solid rgba(148, 163, 184, 0.28);
-      border-top-color: var(--color-x);
-      animation: spin 0.8s linear infinite;
-    }
-
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    .role-note {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 18px;
-    }
-
+    /* Game Screen */
     .game-header {
       width: 100%;
       max-width: 580px;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       flex-shrink: 0;
     }
 
@@ -496,11 +539,13 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 9px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-card);
+      padding: 6px 10px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
       border: 1px solid var(--border);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
       min-width: 0;
     }
 
@@ -510,35 +555,37 @@
     }
 
     .player-card.active-x {
-      border-color: var(--color-x);
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+      border-color: rgba(56, 189, 248, 0.65);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(15, 23, 42, 0.85));
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.16), 0 8px 20px rgba(56, 189, 248, 0.14);
     }
 
     .player-card.active-o {
-      border-color: var(--color-o);
-      box-shadow: 0 0 0 2px rgba(251, 113, 133, 0.2);
+      border-color: rgba(251, 113, 133, 0.65);
+      background: linear-gradient(225deg, rgba(251, 113, 133, 0.14), rgba(15, 23, 42, 0.85));
+      box-shadow: 0 0 0 2px rgba(251, 113, 133, 0.16), 0 8px 20px rgba(251, 113, 133, 0.14);
     }
 
     .player-mark {
       width: 28px;
       height: 28px;
       flex-shrink: 0;
-      border-radius: 8px;
+      border-radius: 9px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 900;
     }
 
     .mark-badge-x {
-      background: rgba(56, 189, 248, 0.16);
+      background: var(--color-x-soft);
       color: var(--color-x);
       border: 1px solid rgba(56, 189, 248, 0.35);
     }
 
     .mark-badge-o {
-      background: rgba(251, 113, 133, 0.16);
+      background: var(--color-o-soft);
       color: var(--color-o);
       border: 1px solid rgba(251, 113, 133, 0.35);
     }
@@ -548,55 +595,79 @@
     }
 
     .player-name {
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      line-height: 1.25;
     }
 
     .player-conn {
-      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
       color: #6ee7b7;
     }
 
+    .player-conn::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+    }
+
     .player-conn.offline {
-      color: #fca5a5;
+      color: #fda4af;
+    }
+
+    .player-conn.offline::before {
+      background: var(--danger);
     }
 
     .room-center-info {
       text-align: center;
-      padding: 0 4px;
+      padding: 0 2px;
     }
 
     .room-pin-chip {
       font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: var(--text);
-      background: #0b1222;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 3px 8px;
+      background: rgba(11, 18, 32, 0.85);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 3px 10px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
     }
 
     .move-counter {
-      margin-top: 2px;
-      font-size: 11px;
+      margin-top: 3px;
+      font-size: 10.5px;
+      font-weight: 600;
       color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
     }
 
     .turn-banner {
       width: 100%;
       max-width: 580px;
       text-align: center;
-      padding: 6px 12px;
-      border-radius: var(--radius-sm);
-      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
       font-weight: 700;
-      background: var(--bg-card);
+      letter-spacing: 0.01em;
+      background: var(--bg-surface);
       border: 1px solid var(--border);
+      color: var(--text-secondary);
+      backdrop-filter: blur(12px);
       transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
       flex-shrink: 0;
     }
@@ -630,16 +701,16 @@
     }
 
     .board-viewport {
-      --board-size: min(calc(100vw - 14px), calc(100dvh - 198px), 560px);
+      --board-size: min(calc(100vw - 16px), calc(100dvh - 188px), 580px);
       position: relative;
       width: var(--board-size);
       height: var(--board-size);
       aspect-ratio: 1 / 1;
       background: var(--bg-board);
-      border: 2px solid var(--border-strong);
-      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(255, 255, 255, 0.04);
       touch-action: none;
     }
 
@@ -649,7 +720,9 @@
       display: grid;
       grid-template-columns: repeat(30, 1fr);
       grid-template-rows: repeat(30, 1fr);
-      background: var(--bg-board);
+      background:
+        radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.04), transparent 65%),
+        var(--bg-board);
       transform-origin: 0 0;
       will-change: transform;
     }
@@ -659,35 +732,31 @@
       padding: 0;
       margin: 0;
       border: none;
-      border-right: 1px solid rgba(52, 71, 112, 0.42);
-      border-bottom: 1px solid rgba(52, 71, 112, 0.42);
+      border-right: 1px solid rgba(51, 65, 85, 0.42);
+      border-bottom: 1px solid rgba(51, 65, 85, 0.42);
       background: transparent;
       cursor: pointer;
       outline: none;
+      transition: background-color 0.12s ease;
     }
 
     .cell.grid-major-col {
-      border-right-color: rgba(88, 116, 173, 0.72);
+      border-right-color: rgba(100, 116, 139, 0.52);
     }
 
     .cell.grid-major-row {
-      border-bottom-color: rgba(88, 116, 173, 0.72);
+      border-bottom-color: rgba(100, 116, 139, 0.52);
     }
 
     .cell.center-zone {
-      background: rgba(56, 189, 248, 0.045);
+      background: rgba(56, 189, 248, 0.055);
     }
 
-    .cell:nth-child(30n) {
-      border-right: none;
-    }
-
-    .cell:nth-child(n + 871) {
-      border-bottom: none;
-    }
+    .cell:nth-child(30n) { border-right: none; }
+    .cell:nth-child(n + 871) { border-bottom: none; }
 
     .cell:hover:not(.occupied) {
-      background: rgba(148, 163, 184, 0.12);
+      background: rgba(148, 163, 184, 0.14);
     }
 
     .cell.occupied {
@@ -700,13 +769,13 @@
     }
 
     .cell.selected-x {
-      background: rgba(56, 189, 248, 0.22);
+      background: rgba(56, 189, 248, 0.2);
       box-shadow: inset 0 0 0 1.4px var(--color-x);
       z-index: 2;
     }
 
     .cell.selected-o {
-      background: rgba(251, 113, 133, 0.22);
+      background: rgba(251, 113, 133, 0.2);
       box-shadow: inset 0 0 0 1.4px var(--color-o);
       z-index: 2;
     }
@@ -724,7 +793,7 @@
       min-height: 1.5px;
       background: var(--color-x);
       border-radius: 99px;
-      box-shadow: 0 0 4px rgba(56, 189, 248, 0.45);
+      box-shadow: 0 0 5px var(--color-x-glow);
     }
 
     .cell.mark-x::before,
@@ -739,7 +808,7 @@
 
     .cell.selected-x::before,
     .cell.selected-x::after {
-      opacity: 0.5;
+      opacity: 0.48;
       animation: pulseGhost 1s ease-in-out infinite;
     }
 
@@ -753,95 +822,142 @@
       height: 66%;
       transform: translate(-50%, -50%);
       border-radius: 50%;
-      border: 1.6px solid var(--color-o);
-      box-shadow: 0 0 4px rgba(251, 113, 133, 0.45);
+      border: 1.7px solid var(--color-o);
+      box-shadow: 0 0 5px var(--color-o-glow);
     }
 
     .cell.selected-o::before {
-      opacity: 0.55;
+      opacity: 0.52;
       animation: pulseGhost 1s ease-in-out infinite;
     }
 
     @keyframes pulseGhost {
-      0%, 100% {
-        opacity: 0.42;
-      }
-      50% {
-        opacity: 0.82;
-      }
+      0%, 100% { opacity: 0.38; }
+      50% { opacity: 0.85; }
+    }
+
+    /* Bottom Dock */
+    .game-controls {
+      width: 100%;
+      max-width: 580px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex-shrink: 0;
     }
 
     .zoom-bar {
       width: 100%;
-      max-width: 560px;
       display: flex;
       align-items: center;
       gap: 8px;
       padding: 5px 10px;
-      background: var(--bg-card);
+      background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      flex-shrink: 0;
+      border-radius: var(--radius-md);
+      backdrop-filter: blur(12px);
     }
 
     .zoom-btn {
-      width: 30px;
+      width: 28px;
       height: 28px;
       flex-shrink: 0;
       border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: #0b1222;
+      border: 1px solid var(--border);
+      background: rgba(7, 11, 20, 0.72);
       color: var(--text);
       font-size: 16px;
-      font-weight: 800;
+      font-weight: 700;
       line-height: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .zoom-btn:hover {
+      background: rgba(30, 41, 59, 0.9);
     }
 
     .zoom-btn:active {
-      transform: scale(0.94);
+      transform: scale(0.93);
     }
 
     .zoom-btn-center {
       width: auto;
-      padding: 0 9px;
+      padding: 0 10px;
+      gap: 5px;
       font-size: 12px;
       font-weight: 700;
       color: var(--color-x);
-      border-color: rgba(56, 189, 248, 0.35);
+      border-color: rgba(56, 189, 248, 0.3);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .zoom-btn-center svg {
+      width: 13px;
+      height: 13px;
     }
 
     .zoom-slider {
       flex: 1;
       min-width: 0;
-      accent-color: var(--color-x);
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+      outline: none;
       cursor: pointer;
-      height: 6px;
+    }
+
+    .zoom-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--color-x);
+      border: 2px solid #0b1220;
+      box-shadow: 0 0 10px var(--color-x-glow);
+      cursor: pointer;
+    }
+
+    .zoom-slider::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--color-x);
+      border: 2px solid #0b1220;
+      box-shadow: 0 0 10px var(--color-x-glow);
+      cursor: pointer;
     }
 
     .zoom-value {
-      min-width: 36px;
+      min-width: 34px;
       text-align: right;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--text-muted);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
     }
 
     .game-footer {
       width: 100%;
-      max-width: 580px;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      flex-shrink: 0;
     }
 
-    /* KHUNG CHAT */
+    .game-footer .btn {
+      flex: 1;
+      max-width: 180px;
+    }
+
+    /* Chat Drawer */
     .chat-drawer {
       position: fixed;
       inset: 0;
@@ -849,8 +965,8 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      background: rgba(5, 9, 18, 0.62);
-      backdrop-filter: blur(4px);
+      background: rgba(3, 6, 14, 0.68);
+      backdrop-filter: blur(6px);
       animation: fadeIn 0.18s ease;
     }
 
@@ -858,51 +974,61 @@
       width: 100%;
       max-width: 520px;
       height: min(68dvh, 480px);
-      background: var(--bg-card);
+      background: rgba(15, 23, 42, 0.96);
       border: 1px solid var(--border-strong);
       border-bottom: none;
-      border-radius: 20px 20px 0 0;
+      border-radius: 24px 24px 0 0;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 -18px 48px rgba(0, 0, 0, 0.6);
       padding-bottom: env(safe-area-inset-bottom);
+      animation: slideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(32px); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
     }
 
     .chat-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 16px;
+      padding: 13px 16px;
       border-bottom: 1px solid var(--border);
-      background: rgba(11, 18, 34, 0.72);
+      background: rgba(7, 11, 20, 0.55);
     }
 
     .chat-title {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       margin: 0;
+      letter-spacing: 0.01em;
     }
 
     .chat-close-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
       border: 1px solid var(--border);
-      background: #1e293b;
-      color: var(--text);
-      font-size: 16px;
+      background: rgba(30, 41, 59, 0.7);
+      color: var(--text-secondary);
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .chat-messages {
       flex: 1;
       overflow-y: auto;
-      padding: 12px 14px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
       overscroll-behavior: contain;
     }
 
@@ -931,14 +1057,14 @@
     }
 
     .chat-meta {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-muted);
       margin: 0 4px 3px;
     }
 
     .chat-bubble {
-      padding: 8px 12px;
-      border-radius: 14px;
+      padding: 9px 13px;
+      border-radius: 16px;
       font-size: 14px;
       line-height: 1.4;
       word-break: break-word;
@@ -950,11 +1076,12 @@
       background: linear-gradient(135deg, #3b82f6, #2563eb);
       color: #fff;
       border-bottom-right-radius: 4px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
     }
 
     .chat-row.theirs .chat-bubble {
-      background: #0b1222;
-      border: 1px solid var(--border-strong);
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid var(--border);
       color: var(--text);
       border-bottom-left-radius: 4px;
     }
@@ -962,7 +1089,7 @@
     .quick-chat-bar {
       display: flex;
       gap: 6px;
-      padding: 8px 12px 4px;
+      padding: 8px 12px 6px;
       overflow-x: auto;
       scrollbar-width: none;
       flex-shrink: 0;
@@ -974,14 +1101,20 @@
 
     .quick-chip {
       flex-shrink: 0;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: #0b1222;
-      color: #cbd5e1;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.65);
+      color: var(--text-secondary);
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .quick-chip:hover {
+      background: rgba(51, 65, 85, 0.8);
+      color: var(--text);
     }
 
     .quick-chip:active {
@@ -993,16 +1126,16 @@
       gap: 8px;
       padding: 8px 12px 12px;
       border-top: 1px solid var(--border);
-      background: rgba(11, 18, 34, 0.72);
+      background: rgba(7, 11, 20, 0.55);
     }
 
     .chat-input {
       flex: 1;
       min-width: 0;
-      padding: 10px 12px;
-      border-radius: 12px;
+      padding: 10px 14px;
+      border-radius: 999px;
       border: 1px solid var(--border-strong);
-      background: #0b1222;
+      background: rgba(15, 23, 42, 0.9);
       color: var(--text);
       font-size: 14px;
       outline: none;
@@ -1014,6 +1147,7 @@
       border-color: var(--color-x);
     }
 
+    /* Modals */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -1022,45 +1156,49 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      background: rgba(5, 9, 18, 0.76);
-      backdrop-filter: blur(6px);
+      background: rgba(3, 6, 14, 0.78);
+      backdrop-filter: blur(8px);
       animation: fadeIn 0.2s ease;
     }
 
     @keyframes fadeIn {
-      from {
-        opacity: 0;
-      }
-      to {
-        opacity: 1;
-      }
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     .modal-card {
       width: 100%;
-      max-width: 360px;
-      background: var(--bg-card);
+      max-width: 350px;
+      background: rgba(15, 23, 42, 0.96);
       border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      padding: 24px 20px;
+      border-radius: var(--radius-xl);
+      padding: 26px 22px;
       text-align: center;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-card);
     }
 
     .modal-card-sm {
-      max-width: 330px;
+      max-width: 320px;
     }
 
     .modal-title {
-      margin: 0 0 10px;
+      margin: 0 0 8px;
       font-size: 20px;
+      font-weight: 800;
+    }
+
+    .modal-desc {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
     }
 
     .result-badge {
       display: inline-block;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
       padding: 5px 12px;
       border-radius: 999px;
       margin-bottom: 10px;
@@ -1073,9 +1211,9 @@
     }
 
     .result-badge.lose {
-      background: rgba(239, 68, 68, 0.16);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.4);
+      background: rgba(244, 63, 94, 0.16);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.4);
     }
 
     .result-badge.draw {
@@ -1087,40 +1225,42 @@
     .result-title {
       margin: 0 0 6px;
       font-size: 26px;
-      font-weight: 800;
+      font-weight: 900;
+      letter-spacing: -0.01em;
     }
 
     .result-reason {
       margin: 0 0 16px;
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--text-muted);
     }
 
     .rematch-status {
-      padding: 10px 12px;
-      margin-bottom: 18px;
+      padding: 9px 12px;
+      margin-bottom: 16px;
       border-radius: var(--radius-sm);
-      background: #0b1222;
+      background: rgba(7, 11, 20, 0.72);
       border: 1px solid var(--border);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      color: #cbd5e1;
+      color: var(--text-secondary);
     }
 
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 22px;
+      bottom: 24px;
       transform: translateX(-50%);
       z-index: 60;
-      background: #1e293b;
+      background: rgba(15, 23, 42, 0.96);
       color: var(--text);
       border: 1px solid var(--border-strong);
-      padding: 10px 16px;
+      padding: 10px 18px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(12px);
       max-width: 90vw;
       text-align: center;
       pointer-events: none;
@@ -1143,15 +1283,15 @@
 
     @media (min-width: 640px) {
       .board-viewport {
-        --board-size: min(calc(100vw - 32px), calc(100dvh - 210px), 560px);
+        --board-size: min(calc(100vw - 32px), calc(100dvh - 198px), 580px);
       }
 
       .player-name {
-        font-size: 14px;
+        font-size: 13.5px;
       }
 
       .turn-banner {
-        font-size: 14px;
+        font-size: 13px;
       }
     }
   </style>
@@ -1161,27 +1301,29 @@
     <!-- MÀN HÌNH 1: TRANG CHỦ -->
     <section id="screen-home" class="screen active" aria-label="Trang chủ">
       <div class="card card-center">
+        <div class="brand-icon" aria-hidden="true">
+          <span class="bi-x">X</span>
+          <span class="bi-o">O</span>
+          <span class="bi-o">O</span>
+          <span class="bi-x">X</span>
+        </div>
         <div class="brand-badge">1vs1 • 30×30</div>
         <h1 class="game-title">CARO ONLINE</h1>
-        <p class="game-subtitle">Cổ điển • Đấu trực tiếp bằng mã PIN 4 số</p>
 
         <div id="auth-status" class="status-pill status-loading">
           <span class="dot"></span>
-          <span id="auth-status-text">Đang kết nối máy chủ...</span>
+          <span id="auth-status-text">Đang kết nối...</span>
         </div>
 
         <div class="action-group">
-          <button id="btn-go-create" class="btn btn-primary btn-lg" disabled>Tạo phòng mới</button>
-          <button id="btn-go-join" class="btn btn-secondary btn-lg" disabled>Tham gia bằng mã PIN</button>
-        </div>
-
-        <div class="rules-box">
-          <div class="rules-title">Luật chơi & thao tác</div>
-          <ul>
-            <li>Bàn cờ vuông <strong>30×30</strong> (900 ô), hỗ trợ kéo và thu phóng bằng 2 ngón hoặc thanh trượt.</li>
-            <li><strong>Bấm 1 lần</strong> để chọn ô, <strong>bấm lần 2</strong> vào ô đó để đặt quân.</li>
-            <li>Đạt <strong>5 quân liên tiếp</strong> ngang, dọc hoặc chéo sẽ thắng.</li>
-          </ul>
+          <button id="btn-go-create" class="btn btn-primary btn-lg" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Tạo phòng</span>
+          </button>
+          <button id="btn-go-join" class="btn btn-secondary btn-lg" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+            <span>Vào bằng mã PIN</span>
+          </button>
         </div>
       </div>
     </section>
@@ -1190,29 +1332,17 @@
     <section id="screen-create" class="screen" aria-label="Tạo phòng">
       <div class="card card-center">
         <h2 class="screen-title">Tạo phòng mới</h2>
-        <p class="screen-desc">
-          Hệ thống sẽ tạo ngẫu nhiên mã PIN gồm 4 chữ số (giữ nguyên số 0 ở đầu, ví dụ <code>0042</code>) và tự kiểm tra chống trùng.
-        </p>
 
-        <div class="info-tile">
-          <div class="info-row">
-            <span>Quân cờ của bạn</span>
-            <strong class="text-x">X (đi trước ván đầu)</strong>
-          </div>
-          <div class="info-row">
-            <span>Bàn cờ</span>
-            <strong>30×30 (hỗ trợ thu phóng)</strong>
-          </div>
-          <div class="info-row">
-            <span>Tự dọn phòng</span>
-            <strong>Sau 2 giờ không hoạt động</strong>
-          </div>
+        <div class="meta-chips">
+          <span class="meta-chip">Quân <strong class="text-x">X</strong></span>
+          <span class="meta-chip">Bàn <strong>30×30</strong></span>
+          <span class="meta-chip">PIN <strong>4 số</strong></span>
         </div>
 
         <p id="create-error" class="error-text hidden"></p>
 
         <div class="action-group">
-          <button id="btn-confirm-create" class="btn btn-primary btn-lg">Tạo mã PIN ngay</button>
+          <button id="btn-confirm-create" class="btn btn-primary btn-lg">Tạo mã PIN</button>
           <button id="btn-back-from-create" class="btn btn-ghost">Quay lại</button>
         </div>
       </div>
@@ -1221,8 +1351,7 @@
     <!-- MÀN HÌNH 3: THAM GIA PHÒNG -->
     <section id="screen-join" class="screen" aria-label="Tham gia phòng">
       <div class="card card-center">
-        <h2 class="screen-title">Tham gia phòng</h2>
-        <p class="screen-desc">Nhập chính xác mã PIN 4 chữ số do người tạo phòng cung cấp.</p>
+        <h2 class="screen-title">Nhập mã PIN</h2>
 
         <form id="join-form" class="join-form" autocomplete="off">
           <label for="input-pin" class="sr-only">Mã PIN 4 chữ số</label>
@@ -1233,7 +1362,7 @@
             inputmode="numeric"
             pattern="[0-9]*"
             maxlength="4"
-            placeholder="0042"
+            placeholder="0000"
             autocomplete="off"
             spellcheck="false"
             required
@@ -1251,25 +1380,27 @@
     <!-- MÀN HÌNH 4: PHÒNG CHỜ -->
     <section id="screen-waiting" class="screen" aria-label="Phòng chờ">
       <div class="card card-center">
-        <div class="waiting-badge">Phòng chờ • 1/2 người</div>
-        <h2 class="screen-title">Chia sẻ mã PIN</h2>
-        <p class="screen-desc">Gửi mã này cho bạn bè để vào phòng. Trận đấu sẽ tự bắt đầu ngay khi đủ 2 người.</p>
+        <div class="waiting-badge">
+          <span class="spinner"></span>
+          <span>Đang chờ đối thủ • 1/2</span>
+        </div>
 
         <div class="pin-display-box">
           <span class="pin-label">MÃ PHÒNG</span>
           <div id="waiting-pin" class="pin-code">0000</div>
         </div>
 
-        <button id="btn-copy-pin" class="btn btn-accent">Sao chép mã PIN</button>
-
-        <div class="waiting-indicator">
-          <span class="spinner"></span>
-          <span>Đang chờ đối thủ tham gia...</span>
+        <div class="meta-chips">
+          <span class="meta-chip">Chủ phòng • Quân <strong class="text-x">X</strong></span>
         </div>
 
-        <div class="role-note">Bạn là chủ phòng • Quân <strong class="text-x">X</strong></div>
-
-        <button id="btn-leave-waiting" class="btn btn-danger-outline">Rời phòng</button>
+        <div class="action-group">
+          <button id="btn-copy-pin" class="btn btn-accent btn-lg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Sao chép mã PIN</span>
+          </button>
+          <button id="btn-leave-waiting" class="btn btn-danger-outline">Rời phòng</button>
+        </div>
       </div>
     </section>
 
@@ -1280,25 +1411,25 @@
           <div class="player-mark mark-badge-x">X</div>
           <div class="player-meta">
             <div id="label-player-x" class="player-name">Người chơi X</div>
-            <div id="status-player-x" class="player-conn online">Trực tuyến</div>
+            <div id="status-player-x" class="player-conn online">Online</div>
           </div>
         </div>
 
         <div class="room-center-info">
           <div class="room-pin-chip">PIN <span id="game-pin">0000</span></div>
-          <div id="move-counter" class="move-counter">Nước: 0/900</div>
+          <div id="move-counter" class="move-counter">0/900</div>
         </div>
 
         <div id="player-card-o" class="player-card player-card-right">
           <div class="player-meta">
             <div id="label-player-o" class="player-name">Người chơi O</div>
-            <div id="status-player-o" class="player-conn online">Trực tuyến</div>
+            <div id="status-player-o" class="player-conn online">Online</div>
           </div>
           <div class="player-mark mark-badge-o">O</div>
         </div>
       </header>
 
-      <div id="turn-banner" class="turn-banner">Đang tải trận đấu...</div>
+      <div id="turn-banner" class="turn-banner">Đang tải...</div>
 
       <main class="board-stage">
         <div id="board-viewport" class="board-viewport">
@@ -1306,50 +1437,59 @@
         </div>
       </main>
 
-      <div class="zoom-bar" aria-label="Điều khiển thu phóng bàn cờ">
-        <button id="btn-zoom-out" type="button" class="zoom-btn" aria-label="Thu nhỏ">−</button>
-        <input
-          id="zoom-slider"
-          class="zoom-slider"
-          type="range"
-          min="100"
-          max="350"
-          step="5"
-          value="240"
-          aria-label="Thanh thu phóng"
-        />
-        <button id="btn-zoom-in" type="button" class="zoom-btn" aria-label="Phóng to">+</button>
-        <span id="zoom-value" class="zoom-value">2.4×</span>
-        <button id="btn-center-board" type="button" class="zoom-btn zoom-btn-center" title="Về nước mới nhất hoặc tâm bàn cờ">Tâm</button>
-      </div>
+      <div class="game-controls">
+        <div class="zoom-bar" aria-label="Điều khiển thu phóng bàn cờ">
+          <button id="btn-zoom-out" type="button" class="zoom-btn" aria-label="Thu nhỏ">−</button>
+          <input
+            id="zoom-slider"
+            class="zoom-slider"
+            type="range"
+            min="100"
+            max="350"
+            step="5"
+            value="240"
+            aria-label="Thanh thu phóng"
+          />
+          <button id="btn-zoom-in" type="button" class="zoom-btn" aria-label="Phóng to">+</button>
+          <span id="zoom-value" class="zoom-value">2.4×</span>
+          <button id="btn-center-board" type="button" class="zoom-btn zoom-btn-center" title="Về nước mới nhất hoặc tâm bàn cờ">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+            <span>Tâm</span>
+          </button>
+        </div>
 
-      <footer class="game-footer">
-        <button id="btn-open-chat" type="button" class="btn btn-secondary btn-sm">
-          <span>Chat</span>
-          <span id="chat-unread-badge" class="badge-count hidden">0</span>
-        </button>
-        <button id="btn-reopen-result" type="button" class="btn btn-secondary btn-sm hidden">Xem kết quả</button>
-        <button id="btn-leave-game" type="button" class="btn btn-danger-outline btn-sm">Rời phòng</button>
-      </footer>
+        <footer class="game-footer">
+          <button id="btn-open-chat" type="button" class="btn btn-secondary btn-sm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Chat</span>
+            <span id="chat-unread-badge" class="badge-count hidden">0</span>
+          </button>
+          <button id="btn-reopen-result" type="button" class="btn btn-primary btn-sm hidden">Kết quả</button>
+          <button id="btn-leave-game" type="button" class="btn btn-danger-outline btn-sm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span>Rời phòng</span>
+          </button>
+        </footer>
+      </div>
     </section>
 
     <!-- KHUNG CHAT TRONG PHÒNG -->
     <div id="chat-drawer" class="chat-drawer hidden" role="dialog" aria-modal="true" aria-label="Trò chuyện trong phòng">
       <div class="chat-panel">
         <div class="chat-header">
-          <h3 class="chat-title">Trò chuyện • PIN <span id="chat-pin">0000</span></h3>
+          <h3 class="chat-title">Chat • PIN <span id="chat-pin">0000</span></h3>
           <button id="btn-close-chat" type="button" class="chat-close-btn" aria-label="Đóng chat">✕</button>
         </div>
 
         <div id="chat-messages" class="chat-messages">
-          <div class="chat-empty">Chưa có tin nhắn. Gửi lời chào đến đối thủ!</div>
+          <div class="chat-empty">Chưa có tin nhắn</div>
         </div>
 
         <div id="quick-chat-bar" class="quick-chat-bar">
           <button type="button" class="quick-chip" data-text="Chào bạn 👋">Chào bạn 👋</button>
           <button type="button" class="quick-chip" data-text="Nước hay! 👏">Nước hay! 👏</button>
-          <button type="button" class="quick-chip" data-text="Đợi chút nhé ⏳">Đợi chút nhé ⏳</button>
-          <button type="button" class="quick-chip" data-text="Chơi lại nào! 🔄">Chơi lại nào! 🔄</button>
+          <button type="button" class="quick-chip" data-text="Đợi chút nhé ⏳">Đợi chút ⏳</button>
+          <button type="button" class="quick-chip" data-text="Chơi lại nào! 🔄">Chơi lại 🔄</button>
           <button type="button" class="quick-chip" data-text="GG! 🤝">GG! 🤝</button>
         </div>
 
@@ -1371,9 +1511,9 @@
     <div id="modal-result" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
       <div class="modal-card">
         <div id="result-badge" class="result-badge">KẾT THÚC</div>
-        <h2 id="result-title" class="result-title">Bạn đã thắng!</h2>
-        <p id="result-reason" class="result-reason">Đạt 5 quân liên tiếp.</p>
-        <div id="rematch-status" class="rematch-status">Đồng ý chơi lại: 0/2</div>
+        <h2 id="result-title" class="result-title">Bạn thắng!</h2>
+        <p id="result-reason" class="result-reason">5 quân liên tiếp</p>
+        <div id="rematch-status" class="rematch-status">Chơi lại: 0/2</div>
         <div class="action-group">
           <button id="btn-rematch" class="btn btn-primary btn-lg">Chơi lại</button>
           <div class="action-row">
@@ -1391,8 +1531,8 @@
     <!-- XÁC NHẬN RỜI PHÒNG -->
     <div id="modal-confirm-leave" class="modal-overlay hidden" role="dialog" aria-modal="true">
       <div class="modal-card modal-card-sm">
-        <h3 class="modal-title">Rời phòng đấu?</h3>
-        <p class="screen-desc">Trận đấu đang diễn ra. Nếu rời phòng ngay lúc này, bạn sẽ bị xử thua.</p>
+        <h3 class="modal-title">Rời phòng?</h3>
+        <p class="modal-desc">Thoát ngay lúc này sẽ bị xử thua.</p>
         <div class="action-row">
           <button id="btn-cancel-leave" class="btn btn-secondary">Ở lại</button>
           <button id="btn-confirm-leave" class="btn btn-danger">Rời phòng</button>
@@ -1837,7 +1977,7 @@
       clearTimeout(state.toastTimerId);
       el.toast.textContent = message;
       el.toast.classList.remove("hidden");
-      state.toastTimerId = setTimeout(() => el.toast.classList.add("hidden"), 2600);
+      state.toastTimerId = setTimeout(() => el.toast.classList.add("hidden"), 2500);
     }
 
     function showError(element, message) {
@@ -1929,7 +2069,7 @@
           return;
         }
         enterRoom(saved.pin, role);
-        showToast("Đã khôi phục kết nối phòng đấu.");
+        showToast("Đã kết nối lại phòng đấu");
       } catch {
         clearActiveSession();
       }
@@ -1980,7 +2120,7 @@
       clearInterval(state.rateLimitTimerId);
       let remaining = seconds;
       el.btnSubmitJoin.disabled = true;
-      const updateMsg = () => showError(el.joinError, `Bạn đã thử sai quá nhiều lần. Vui lòng đợi ${remaining} giây để thử lại.`);
+      const updateMsg = () => showError(el.joinError, `Thử lại sau ${remaining} giây.`);
       updateMsg();
       state.rateLimitTimerId = setInterval(() => {
         remaining -= 1;
@@ -2001,11 +2141,11 @@
     async function handleCreateRoom() {
       clearError(el.createError);
       el.btnConfirmCreate.disabled = true;
-      el.btnConfirmCreate.textContent = "Đang tạo phòng...";
+      el.btnConfirmCreate.textContent = "Đang tạo...";
       try {
         const blockedSecs = await checkRateLimitBlocked();
         if (blockedSecs > 0) {
-          showError(el.createError, `Tạm khóa thao tác ${blockedSecs} giây do thử mã quá nhiều lần.`);
+          showError(el.createError, `Tạm khóa ${blockedSecs} giây.`);
           return;
         }
         let createdPin = null;
@@ -2039,16 +2179,16 @@
           }
         }
         if (!createdPin) {
-          showError(el.createError, "Không thể tạo mã phòng lúc này. Vui lòng thử lại.");
+          showError(el.createError, "Không thể tạo phòng lúc này.");
           return;
         }
         rememberPin(createdPin);
         enterRoom(createdPin, "X");
       } catch {
-        showError(el.createError, "Lỗi kết nối máy chủ khi tạo phòng. Hãy kiểm tra lại mạng.");
+        showError(el.createError, "Lỗi kết nối máy chủ.");
       } finally {
         el.btnConfirmCreate.disabled = false;
-        el.btnConfirmCreate.textContent = "Tạo mã PIN ngay";
+        el.btnConfirmCreate.textContent = "Tạo mã PIN";
       }
     }
 
@@ -2057,7 +2197,7 @@
       clearError(el.joinError);
       const pin = el.inputPin.value.trim();
       if (!/^[0-9]{4}$/.test(pin)) {
-        showError(el.joinError, "Mã PIN phải gồm đúng 4 chữ số (ví dụ: 0042).");
+        showError(el.joinError, "Nhập đủ 4 chữ số.");
         return;
       }
       const blockedSecs = await checkRateLimitBlocked();
@@ -2066,7 +2206,7 @@
         return;
       }
       el.btnSubmitJoin.disabled = true;
-      el.btnSubmitJoin.textContent = "Đang vào phòng...";
+      el.btnSubmitJoin.textContent = "Đang vào...";
       try {
         const roomRef = ref(db, `rooms/${pin}`);
         const snap = await get(roomRef);
@@ -2075,7 +2215,7 @@
         if (!snap.exists()) {
           const lockedFor = await recordFailedPinAttempt();
           if (lockedFor > 0) return;
-          showError(el.joinError, `Không tìm thấy phòng có mã PIN ${pin}.`);
+          showError(el.joinError, `Không tìm thấy phòng ${pin}.`);
           return;
         }
 
@@ -2084,26 +2224,26 @@
           remove(roomRef).catch(() => {});
           const lockedFor = await recordFailedPinAttempt();
           if (lockedFor > 0) return;
-          showError(el.joinError, "Phòng này đã hết hạn và vừa được dọn dẹp.");
+          showError(el.joinError, "Phòng đã hết hạn.");
           return;
         }
 
         if (current.players?.X === state.uid) {
-          showError(el.joinError, "Bạn chính là chủ phòng này. Hãy dùng điện thoại khác để làm đối thủ.");
+          showError(el.joinError, "Bạn đang là chủ phòng này.");
           return;
         }
 
         if (current.status !== "waiting" || current.players?.O) {
           const lockedFor = await recordFailedPinAttempt();
           if (lockedFor > 0) return;
-          showError(el.joinError, "Phòng đã đủ 2 người hoặc đang diễn ra.");
+          showError(el.joinError, "Phòng đã đầy hoặc đang thi đấu.");
           return;
         }
 
         if (current.presence?.X === false) {
           const lockedFor = await recordFailedPinAttempt();
           if (lockedFor > 0) return;
-          showError(el.joinError, "Chủ phòng đã mất kết nối. Vui lòng tạo phòng mới.");
+          showError(el.joinError, "Chủ phòng đã mất kết nối.");
           return;
         }
 
@@ -2121,9 +2261,9 @@
         const lockedFor = await recordFailedPinAttempt();
         if (lockedFor > 0) return;
         if (error && String(error.message).includes("PERMISSION_DENIED")) {
-          showError(el.joinError, "Phòng đã đầy, đang thi đấu hoặc không thể truy cập.");
+          showError(el.joinError, "Phòng không khả dụng.");
         } else {
-          showError(el.joinError, "Không thể kết nối đến phòng. Vui lòng thử lại.");
+          showError(el.joinError, "Lỗi kết nối phòng.");
         }
       } finally {
         if (!state.rateLimitTimerId) el.btnSubmitJoin.disabled = false;
@@ -2139,7 +2279,7 @@
       state.unreadCount = 0;
       el.chatDrawer.classList.add("hidden");
       el.chatInput.value = "";
-      el.chatMessages.innerHTML = '<div class="chat-empty">Chưa có tin nhắn. Gửi lời chào đến đối thủ!</div>';
+      el.chatMessages.innerHTML = '<div class="chat-empty">Chưa có tin nhắn</div>';
       updateUnreadBadges();
     }
 
@@ -2193,7 +2333,7 @@
               state.unreadCount += 1;
               updateUnreadBadges();
               const preview = msg.text.length > 42 ? `${msg.text.slice(0, 42)}…` : msg.text;
-              showToast(`Đối thủ (${msg.sender}): ${preview}`);
+              showToast(`${msg.sender}: ${preview}`);
             }
           }
         }
@@ -2207,7 +2347,7 @@
       if (entries.length === 0) {
         const empty = document.createElement("div");
         empty.className = "chat-empty";
-        empty.textContent = "Chưa có tin nhắn. Gửi lời chào đến đối thủ!";
+        empty.textContent = "Chưa có tin nhắn";
         el.chatMessages.appendChild(empty);
         return;
       }
@@ -2241,7 +2381,7 @@
       if (!text) return;
       if (!state.pin || !state.myRole || !state.uid) return;
       if (!state.isOnline) {
-        showToast("Bạn đang mất kết nối mạng.");
+        showToast("Mất kết nối mạng");
         return;
       }
       const nowLocal = Date.now();
@@ -2258,7 +2398,7 @@
         });
         el.chatInput.value = "";
       } catch {
-        showToast("Không gửi được tin nhắn. Hãy kiểm tra Rules Firebase.");
+        showToast("Không gửi được tin nhắn");
       } finally {
         el.btnSendChat.disabled = false;
       }
@@ -2289,7 +2429,7 @@
           renderRoomState(room);
         },
         () => {
-          showToast("Mất quyền truy cập hoặc phòng đã đóng.");
+          showToast("Phòng đã đóng");
           resetToHome();
         }
       );
@@ -2329,7 +2469,7 @@
       el.modalConfirmLeave.classList.add("hidden");
       el.modalResult.classList.add("hidden");
       closeChatDrawer();
-      showToast("Phòng đã đóng.");
+      showToast("Phòng đã đóng");
       resetToHome();
     }
 
@@ -2378,21 +2518,20 @@
       showScreen("game");
       el.gamePin.textContent = room.pin;
       el.chatPin.textContent = room.pin;
-      el.moveCounter.textContent = `Nước: ${room.moveCount || 0}/${TOTAL_CELLS}`;
-      el.labelPlayerX.textContent = state.myRole === "X" ? "Bạn (X)" : "Đối thủ (X)";
-      el.labelPlayerO.textContent = state.myRole === "O" ? "Bạn (O)" : "Đối thủ (O)";
+      el.moveCounter.textContent = `${room.moveCount || 0}/${TOTAL_CELLS}`;
+      el.labelPlayerX.textContent = state.myRole === "X" ? "Bạn" : "Đối thủ";
+      el.labelPlayerO.textContent = state.myRole === "O" ? "Bạn" : "Đối thủ";
 
       const xOnline = room.presence?.X !== false;
       const oOnline = room.presence?.O !== false;
-      el.statusPlayerX.textContent = xOnline ? "Trực tuyến" : "Mất kết nối";
+      el.statusPlayerX.textContent = xOnline ? "Online" : "Offline";
       el.statusPlayerX.className = `player-conn ${xOnline ? "online" : "offline"}`;
-      el.statusPlayerO.textContent = oOnline ? "Trực tuyến" : "Mất kết nối";
+      el.statusPlayerO.textContent = oOnline ? "Online" : "Offline";
       el.statusPlayerO.className = `player-conn ${oOnline ? "online" : "offline"}`;
 
       el.playerCardX.classList.toggle("active-x", room.status === "playing" && room.turn === "X");
       el.playerCardO.classList.toggle("active-o", room.status === "playing" && room.turn === "O");
 
-      // Nếu không còn lượt mình, trận kết thúc, hoặc ô đang chọn đã bị đánh -> bỏ chọn
       const boardData = room.board || {};
       if (
         room.status !== "playing" ||
@@ -2445,32 +2584,30 @@
       el.turnBanner.className = "turn-banner";
       if (!state.isOnline) {
         el.turnBanner.classList.add("turn-warning");
-        el.turnBanner.textContent = "Bạn đang mất kết nối mạng... Đang thử kết nối lại";
+        el.turnBanner.textContent = "Mất kết nối mạng...";
         return;
       }
       if (room.status === "finished") {
-        if (room.winner === "DRAW") el.turnBanner.textContent = "Trận đấu kết thúc: Hòa cờ!";
-        else if (room.winner === state.myRole) el.turnBanner.textContent = "Trận đấu kết thúc: Bạn đã thắng!";
-        else el.turnBanner.textContent = "Trận đấu kết thúc: Bạn đã thua!";
+        if (room.winner === "DRAW") el.turnBanner.textContent = "Hòa cờ!";
+        else if (room.winner === state.myRole) el.turnBanner.textContent = "Bạn thắng!";
+        else el.turnBanner.textContent = "Bạn thua!";
         return;
       }
       const opponentRole = state.myRole === "X" ? "O" : "X";
       if (room.presence?.[opponentRole] === false && state.disconnectRemaining > 0) {
         el.turnBanner.classList.add("turn-warning");
-        el.turnBanner.textContent = `Đối thủ mất kết nối... Tự xử thắng sau ${state.disconnectRemaining} giây`;
+        el.turnBanner.textContent = `Đối thủ mất kết nối • Xử thắng sau ${state.disconnectRemaining}s`;
         return;
       }
       if (room.turn === state.myRole) {
         el.turnBanner.classList.add(state.myRole === "X" ? "turn-mine-x" : "turn-mine-o");
         if (state.selectedCellIndex !== null) {
-          const r = Math.floor(state.selectedCellIndex / BOARD_SIZE) + 1;
-          const c = (state.selectedCellIndex % BOARD_SIZE) + 1;
-          el.turnBanner.textContent = `Ô (${r}, ${c}) đang chọn — Bấm lại lần 2 để đặt quân ${state.myRole}`;
+          el.turnBanner.textContent = `Bấm lại để đặt quân ${state.myRole}`;
         } else {
-          el.turnBanner.textContent = `Lượt của bạn (${state.myRole}) — Bấm chọn ô, bấm lần 2 để đặt`;
+          el.turnBanner.textContent = `Lượt của bạn (${state.myRole})`;
         }
       } else {
-        el.turnBanner.textContent = `Đang chờ đối thủ (${room.turn}) đánh...`;
+        el.turnBanner.textContent = `Lượt đối thủ (${room.turn})...`;
       }
     }
 
@@ -2479,7 +2616,7 @@
       if (room.presence?.[opponentRole] !== false) {
         if (state.disconnectTimerId) {
           clearDisconnectTimer();
-          showToast("Đối thủ đã kết nối lại!");
+          showToast("Đối thủ đã kết nối lại");
         }
         return;
       }
@@ -2537,14 +2674,11 @@
       return false;
     }
 
-    // ======================================================
-    // CƠ CHẾ ĐẶT QUÂN 2 BƯỚC: BẤM LẦN 1 CHỌN Ô, LẦN 2 ĐẶT QUÂN
-    // ======================================================
     async function handleCellTap(index) {
       const room = state.room;
       if (!room || room.status !== "playing" || !state.isOnline || state.isProcessingMove) return;
       if (room.turn !== state.myRole) {
-        showToast("Chưa đến lượt của bạn.");
+        showToast("Chưa đến lượt bạn");
         return;
       }
       const key = String(index);
@@ -2555,7 +2689,6 @@
         return;
       }
 
-      // Lần 1: chọn ô (hoặc đổi sang ô mới)
       if (state.selectedCellIndex !== index) {
         clearSelectedCell();
         state.selectedCellIndex = index;
@@ -2564,7 +2697,6 @@
         return;
       }
 
-      // Lần 2 vào đúng ô đang chọn: đặt quân
       state.isProcessingMove = true;
       clearSelectedCell();
       try {
@@ -2594,7 +2726,7 @@
         }
         await update(ref(db, `rooms/${state.pin}`), updates);
       } catch {
-        showToast("Nước đi không hợp lệ hoặc cần cập nhật Rules Firebase cho bàn 30×30.");
+        showToast("Nước đi không hợp lệ");
       } finally {
         state.isProcessingMove = false;
       }
@@ -2610,23 +2742,23 @@
         el.resultBadge.classList.add("draw");
         el.resultBadge.textContent = "HÒA CỜ";
         el.resultTitle.textContent = "Trận đấu hòa!";
-        el.resultReason.textContent = "Toàn bộ 900 ô trên bàn cờ đã được đánh kín.";
+        el.resultReason.textContent = "Đã kín toàn bộ bàn cờ";
       } else if (isWin) {
         el.resultBadge.classList.add("win");
         el.resultBadge.textContent = "CHIẾN THẮNG";
-        el.resultTitle.textContent = "Bạn đã thắng!";
+        el.resultTitle.textContent = "Bạn thắng!";
         el.resultReason.textContent =
-          room.winReason === "leave" ? "Đối thủ đã rời khỏi phòng đấu." :
-          room.winReason === "disconnect" ? "Đối thủ mất kết nối quá thời gian quy định." :
-          "Bạn đã tạo được 5 quân liên tiếp.";
+          room.winReason === "leave" ? "Đối thủ đã rời phòng" :
+          room.winReason === "disconnect" ? "Đối thủ mất kết nối" :
+          "5 quân liên tiếp";
       } else {
         el.resultBadge.classList.add("lose");
         el.resultBadge.textContent = "THẤT BẠI";
-        el.resultTitle.textContent = "Bạn đã thua!";
+        el.resultTitle.textContent = "Bạn thua!";
         el.resultReason.textContent =
-          room.winReason === "leave" ? "Bạn đã rời phòng trước khi trận đấu kết thúc." :
-          room.winReason === "disconnect" ? "Bạn bị mất kết nối quá thời gian quy định." :
-          "Đối thủ đã tạo được 5 quân liên tiếp.";
+          room.winReason === "leave" ? "Bạn đã rời phòng" :
+          room.winReason === "disconnect" ? "Bạn mất kết nối" :
+          "Đối thủ đủ 5 quân liên tiếp";
       }
 
       const opponentOnline = room.presence?.[opponentRole] !== false;
@@ -2635,19 +2767,19 @@
       const agreeCount = (myAgree ? 1 : 0) + (opponentAgree ? 1 : 0);
 
       if (!opponentOnline) {
-        el.rematchStatus.textContent = "Đối thủ đã rời phòng hoặc mất kết nối.";
+        el.rematchStatus.textContent = "Đối thủ đã rời phòng";
         el.btnRematch.disabled = true;
         el.btnRematch.textContent = "Không thể chơi lại";
       } else if (myAgree) {
-        el.rematchStatus.textContent = `Đồng ý chơi lại: ${agreeCount}/2 — Đang chờ đối thủ...`;
+        el.rematchStatus.textContent = `Chơi lại: ${agreeCount}/2 • Đang chờ đối thủ`;
         el.btnRematch.disabled = true;
-        el.btnRematch.textContent = "Đã đồng ý chơi lại";
+        el.btnRematch.textContent = "Đã đồng ý";
       } else if (opponentAgree) {
-        el.rematchStatus.textContent = "Đối thủ muốn chơi lại! (1/2)";
+        el.rematchStatus.textContent = "Đối thủ muốn chơi lại (1/2)";
         el.btnRematch.disabled = false;
         el.btnRematch.textContent = "Đồng ý chơi lại";
       } else {
-        el.rematchStatus.textContent = "Đồng ý chơi lại: 0/2 (Cần cả hai đồng ý)";
+        el.rematchStatus.textContent = "Chơi lại: 0/2";
         el.btnRematch.disabled = false;
         el.btnRematch.textContent = "Chơi lại";
       }
@@ -2691,7 +2823,7 @@
           return { ...current, rematch: updatedRematch, updatedAt: now, expiresAt: now + FINISHED_ROOM_TTL_MS };
         });
       } catch {
-        showToast("Không thể gửi yêu cầu chơi lại.");
+        showToast("Không thể gửi yêu cầu chơi lại");
         el.btnRematch.disabled = false;
       }
     }
@@ -2754,9 +2886,9 @@
           document.execCommand("copy");
           document.body.removeChild(temp);
         }
-        showToast(`Đã sao chép mã PIN: ${state.pin}`);
+        showToast(`Đã sao chép PIN: ${state.pin}`);
       } catch {
-        showToast(`Mã PIN của bạn là: ${state.pin}`);
+        showToast(`PIN: ${state.pin}`);
       }
     }
 
@@ -2836,17 +2968,17 @@
       setupBoardGestures();
       bindEvents();
       if (!isFirebaseConfigured) {
-        setAuthUI("error", "Chưa điền Firebase Config trong index.html");
+        setAuthUI("error", "Thiếu Firebase Config");
         return;
       }
       try {
         const user = await ensureAnonymousAuth();
         state.uid = user.uid;
-        setAuthUI("ready", "Đã sẵn sàng kết nối");
+        setAuthUI("ready", "Sẵn sàng");
         cleanupExpiredRecentRooms();
         await tryRestoreActiveSession();
       } catch {
-        setAuthUI("error", "Lỗi xác thực Firebase. Hãy bật Anonymous Auth.");
+        setAuthUI("error", "Lỗi xác thực Firebase");
       }
     }
 
